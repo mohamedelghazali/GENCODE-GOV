@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Windows">
+  <title>Windows</title>
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+  <g transform="translate(7.25, 7.25) scale(0.06836)">
+    <path fill="#00A4EF" d="M0 0h121.329v121.329H0zm134.671 0H256v121.329H134.671zM0 134.671h121.329V256H0zm134.671 0H256V256H134.671z"/>
+  </g>
+</svg>
