@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/branding/gencode-gov-logo.png" alt="GENCODE-GOV — Govern AI-Generated Code. Assure Engineering Integrity." width="560" />
+</p>
+
 # GENCODE-GOV
 
 ### AI-Agent-Generated Software Governance
@@ -221,6 +225,14 @@ When invoked with `--execution-mode multi_agent_independent_sessions`:
 - **Multi-Format Engineering Reports**: `gencode-gov report` aggregates integrity-checked evidence for a single commit into `report.json` (`schemas/report.schema.json`) or `report.md`, folding unassessed sections to `BLOCKED` (`PENDING_EVIDENCE`).
 
 ## 10. Installation & Quickstart (Python Verification Engine)
+
+### Supported Platforms
+
+| Operating&nbsp;System | Support&nbsp;Status | Verified&nbsp;CI&nbsp;Matrix | Compatibility Scope & Verified Boundaries |
+| :--- | :--- | :--- | :--- |
+| <img src="assets/branding/icons/linux.svg" alt="Linux (Tux)" width="22" height="22" align="absmiddle" />&nbsp;**Linux** | **Fully&nbsp;supported&nbsp;and&nbsp;tested** | All 21 workflows (`ubuntu-latest`, Python `3.11`–`3.13`) | Complete CLI, governance, `pytest` (`100%` coverage), `Makefile`, `bootstrap.sh`, SBOM/SLSA, TSAR, POSIX `O_NOFOLLOW`/`dir_fd`/`resource` limits, and `bwrap` / `unshare -r --net` sandbox isolation (fails closed to `BLOCKED` if restricted). |
+| <img src="assets/branding/icons/windows.svg" alt="Windows" width="22" height="22" align="absmiddle" />&nbsp;**Windows** | **Supported&nbsp;with&nbsp;limitations** | `Installation Test` (`windows-latest`, Python `3.11`–`3.13`) | Core CLI (`version`, `doctor`, `validate`), `requirements.lock` (`colorama` `win32` marker), Agent Skills (`npx skills`), and `bootstrap.ps1` / `bootstrap.py` work natively. `gencode-gov audit` (`sandbox.py`) imports Unix-only `resource` and requires POSIX/Linux sandboxing; `Makefile` assumes `.venv/bin` (use `.venv\Scripts\activate` or WSL2); full `pytest` runs on `ubuntu-latest` only in CI. |
+| <img src="assets/branding/icons/macos.svg" alt="macOS (Apple)" width="22" height="22" align="absmiddle" />&nbsp;**macOS** | **Supported&nbsp;with&nbsp;limitations** | `Installation Test` (`macos-latest`, Python `3.11`–`3.13`) | Core CLI (`version`, `doctor`, `validate`), hash-pinned lockfiles, `Makefile`, `bootstrap.sh` / `bootstrap.py`, Agent Skills (`npx skills`), and POSIX `O_NOFOLLOW`/`dir_fd`/`resource` primitives are supported. Dynamic `SandboxExecutor` network-namespace isolation (`bwrap` / `unshare -r --net`) is Linux-only and fails closed to `BLOCKED` on Darwin; full `pytest` and SBOM/SLSA/TSAR suites run on `ubuntu-latest` only in CI. |
 
 - **Python**: `>=3.11, <3.14` (`3.11`, `3.12`, and `3.13` across Linux, macOS, and Windows)
 - **Git**: Required on `PATH` for commit-SHA binding and working-tree cleanliness checks
