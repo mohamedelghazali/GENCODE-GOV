@@ -17,7 +17,7 @@
 [![Installation Test](https://github.com/mohamedelghazali/GENCODE-GOV/actions/workflows/installation-test.yml/badge.svg?branch=main)](https://github.com/mohamedelghazali/GENCODE-GOV/actions/workflows/installation-test.yml)
 
 <p align="center">
-  <sub><strong>Supported Operating Systems</strong></sub><br />
+<strong><span style="font-size:20px">Supported Operating Systems</span></strong><br />
   <img src="assets/branding/icons/linux.svg" alt="Linux" title="Linux" width="28" height="28" align="absmiddle" />&nbsp;<strong>Linux</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="assets/branding/icons/windows.svg" alt="Windows" title="Windows" width="28" height="28" align="absmiddle" />&nbsp;<strong>Windows</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="assets/branding/icons/macos.svg" alt="macOS" title="macOS" width="28" height="28" align="absmiddle" />&nbsp;<strong>macOS</strong>
 </p>
 
