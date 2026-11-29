@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="834" viewBox="0 0 1080 834" role="img" aria-label="GENCODE-GOV Repository Architecture and Component Map">
+  <title>GENCODE-GOV — Repository Architecture &amp; Key Components</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#0A0E14"/>
+    </linearGradient>
+    <linearGradient id="hdrAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D8FF"/>
+      <stop offset="55%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2DD4BF"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#60A5FA"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1078" height="832" rx="14" fill="url(#bgGrad)" stroke="#30363D" stroke-width="1.5"/>
+  <rect x="28" y="20" width="1024" height="3" rx="1.5" fill="url(#hdrAccent)"/>
+  <text x="30" y="49" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="700" letter-spacing="0.2">GENCODE-GOV — Repository Architecture &amp; Component Map</text>
+  <text x="30" y="69" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2">Normative YAML/JSON/Skill governance contracts separated from deterministic Python verification, security auditing &amp; evidence gates</text>
+  <rect x="698" y="36" width="10" height="10" rx="2.5" fill="#38BDF8"/>
+  <text x="713" y="45" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">Normative Contracts</text>
+  <rect x="842" y="36" width="10" height="10" rx="2.5" fill="#2DD4BF"/>
+  <text x="857" y="45" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">Runtime Engine</text>
+  <rect x="960" y="36" width="10" height="10" rx="2.5" fill="#60A5FA"/>
+  <text x="975" y="45" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">Evidence &amp; Ops</text>
+  <rect x="28" y="84" width="1024" height="150" rx="10" fill="#121821" stroke="#242E3D" stroke-width="1.2"/>
+  <rect x="28" y="84" width="5" height="150" rx="2.5" fill="#38BDF8"/>
+  <text x="46" y="105" fill="#38BDF8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" letter-spacing="0.7">LAYER 1 · NORMATIVE GOVERNANCE DEFINITIONS &amp; PORTABLE AGENT PACK</text>
+  <text x="1036" y="105" fill="#7D8590" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" text-anchor="end">Declarative YAML · Draft 2020-12 JSON Schemas · Portable SKILL.md Contracts</text>
+  <rect x="44" y="114" width="322" height="108" rx="8" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <rect x="44" y="114" width="322" height="24" rx="8" fill="#1B2533"/>
+  <rect x="44" y="130" width="322" height="8" fill="#1B2533"/>
+  <line x1="44" y1="138" x2="366" y2="138" stroke="#2D3A4D" stroke-width="1"/>
+  <circle cx="57" cy="126" r="3.5" fill="#38BDF8"/>
+  <text x="67" y="130" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700">Charter, Manifest &amp; Standards</text>
+  <text x="55" y="156" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">manifest/</text>
+  <text x="167.0" y="156" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">System, language &amp; tier index</text>
+  <text x="55" y="174" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">system/</text>
+  <text x="167.0" y="174" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Charter, policies &amp; exceptions</text>
+  <text x="55" y="192" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">standards/</text>
+  <text x="167.0" y="192" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">ASVS, SAMM, ISO &amp; SLSA maps</text>
+  <text x="55" y="210" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">GOVERNANCE.md</text>
+  <text x="167.0" y="210" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Decision &amp; compatibility rules</text>
+  <rect x="379" y="114" width="322" height="108" rx="8" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <rect x="379" y="114" width="322" height="24" rx="8" fill="#1B2533"/>
+  <rect x="379" y="130" width="322" height="8" fill="#1B2533"/>
+  <line x1="379" y1="138" x2="701" y2="138" stroke="#2D3A4D" stroke-width="1"/>
+  <circle cx="392" cy="126" r="3.5" fill="#38BDF8"/>
+  <text x="402" y="130" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700">Rule Catalog, Schemas &amp; Profiles</text>
+  <text x="390" y="156" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">rules/</text>
+  <text x="494.0" y="156" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">SE-* YAML across 16 domains</text>
+  <text x="390" y="174" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">schemas/</text>
+  <text x="494.0" y="174" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">12 Draft 2020-12 JSON Schemas</text>
+  <text x="390" y="192" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">projects/</text>
+  <text x="494.0" y="192" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">8 project governance profiles</text>
+  <text x="390" y="210" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">languages/</text>
+  <text x="494.0" y="210" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">9 polyglot language profiles</text>
+  <rect x="714" y="114" width="322" height="108" rx="8" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <rect x="714" y="114" width="322" height="24" rx="8" fill="#1B2533"/>
+  <rect x="714" y="130" width="322" height="8" fill="#1B2533"/>
+  <line x1="714" y1="138" x2="1036" y2="138" stroke="#2D3A4D" stroke-width="1"/>
+  <circle cx="727" cy="126" r="3.5" fill="#38BDF8"/>
+  <text x="737" y="130" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700">Agent Contracts, Roles &amp; Skills Pack</text>
+  <text x="725" y="156" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">AGENTS.md</text>
+  <text x="859.0" y="156" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Root agent contract</text>
+  <text x="725" y="174" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">SECURITY_AGENTS.md</text>
+  <text x="859.0" y="174" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Untrusted-agent bounds</text>
+  <text x="725" y="192" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">agents/ · skills/</text>
+  <text x="859.0" y="192" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">9 roles + 10 SKILL.md</text>
+  <text x="725" y="210" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">integrations/</text>
+  <text x="859.0" y="210" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Scaffolds &amp; Copilot</text>
+  <line x1="205" y1="234" x2="205" y2="252" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arrowCyan)"/>
+  <line x1="540" y1="234" x2="540" y2="252" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arrowCyan)"/>
+  <line x1="875" y1="234" x2="875" y2="252" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arrowCyan)"/>
+  <rect x="28" y="256" width="1024" height="150" rx="10" fill="#121821" stroke="#242E3D" stroke-width="1.2"/>
+  <rect x="28" y="256" width="5" height="150" rx="2.5" fill="#2DD4BF"/>
+  <text x="46" y="277" fill="#2DD4BF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" letter-spacing="0.7">LAYER 2 · CONTROL PLANE, LIFECYCLE &amp; GOVERNANCE EVALUATORS (src/gencode_gov/)</text>
+  <text x="1036" y="277" fill="#7D8590" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" text-anchor="end">Command Routing · Polyglot Target Discovery · Policy &amp; Rule Resolution</text>
+  <rect x="44" y="286" width="322" height="108" rx="8" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <rect x="44" y="286" width="322" height="24" rx="8" fill="#1B2533"/>
+  <rect x="44" y="302" width="322" height="8" fill="#1B2533"/>
+  <line x1="44" y1="310" x2="366" y2="310" stroke="#2D3A4D" stroke-width="1"/>
+  <circle cx="57" cy="298" r="3.5" fill="#2DD4BF"/>
+  <text x="67" y="302" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700">CLI Router, Config &amp; Wheel Resources</text>
+  <text x="55" y="328" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">cli.py</text>
+  <text x="159.0" y="328" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">gencode-gov CLI command router</text>
+  <text x="55" y="346" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">config.py</text>
+  <text x="159.0" y="346" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Safe manifest &amp; root discovery</text>
+  <text x="55" y="364" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">resources/</text>
+  <text x="159.0" y="364" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Bundled agent_pack &amp; templates</text>
+  <text x="55" y="382" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">core/</text>
+  <text x="159.0" y="382" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Constants, errors &amp; JSON logs</text>
+  <rect x="379" y="286" width="322" height="108" rx="8" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <rect x="379" y="286" width="322" height="24" rx="8" fill="#1B2533"/>
+  <rect x="379" y="302" width="322" height="8" fill="#1B2533"/>
+  <line x1="379" y1="310" x2="701" y2="310" stroke="#2D3A4D" stroke-width="1"/>
+  <circle cx="392" cy="298" r="3.5" fill="#2DD4BF"/>
+  <text x="402" y="302" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700">Lifecycle &amp; Polyglot Target Matching</text>
+  <text x="390" y="328" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">orchestrator/</text>
+  <text x="516.0" y="328" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">8-stage closed governance loop</text>
+  <text x="390" y="346" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">projects/</text>
+  <text x="516.0" y="346" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Explicit &amp; heuristic matcher</text>
+  <text x="390" y="364" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">language_support/</text>
+  <text x="516.0" y="364" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Detector &amp; tool resolver</text>
+  <text x="390" y="382" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">.gencode-gov/</text>
+  <text x="516.0" y="382" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">project.yaml &amp; config.yaml</text>
+  <rect x="714" y="286" width="322" height="108" rx="8" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <rect x="714" y="286" width="322" height="24" rx="8" fill="#1B2533"/>
+  <rect x="714" y="302" width="322" height="8" fill="#1B2533"/>
+  <line x1="714" y1="310" x2="1036" y2="310" stroke="#2D3A4D" stroke-width="1"/>
+  <circle cx="727" cy="298" r="3.5" fill="#2DD4BF"/>
+  <text x="737" y="302" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700">Charter, Policy &amp; Rule Evaluators</text>
+  <text x="725" y="328" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">governance/</text>
+  <text x="851.0" y="328" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Charter &amp; policy loaders</text>
+  <text x="725" y="346" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">policies/</text>
+  <text x="851.0" y="346" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Blocking &amp; exceptions</text>
+  <text x="725" y="364" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">rules/</text>
+  <text x="851.0" y="364" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">YAML loader, registry &amp; eval</text>
+  <text x="725" y="382" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">COMPATIBILITY.md</text>
+  <text x="851.0" y="382" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Runtime &amp; sandbox limits</text>
+  <line x1="205" y1="406" x2="205" y2="424" stroke="#2DD4BF" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+  <line x1="540" y1="406" x2="540" y2="424" stroke="#2DD4BF" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+  <line x1="875" y1="406" x2="875" y2="424" stroke="#2DD4BF" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+  <rect x="28" y="428" width="1024" height="150" rx="10" fill="#121821" stroke="#242E3D" stroke-width="1.2"/>
+  <rect x="28" y="428" width="5" height="150" rx="2.5" fill="#2DD4BF"/>
+  <text x="46" y="449" fill="#2DD4BF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" letter-spacing="0.7">LAYER 3 · DETERMINISTIC VERIFICATION &amp; SECURITY AUDIT (src/gencode_gov/)</text>
+  <text x="1036" y="449" fill="#7D8590" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" text-anchor="end">Out-of-Band Runners · Multi-Agent Sessions · Fail-Closed Sandboxing</text>
+  <rect x="44" y="458" width="336" height="108" rx="8" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <rect x="44" y="458" width="336" height="24" rx="8" fill="#1B2533"/>
+  <rect x="44" y="474" width="336" height="8" fill="#1B2533"/>
+  <line x1="44" y1="482" x2="380" y2="482" stroke="#2D3A4D" stroke-width="1"/>
+  <circle cx="57" cy="470" r="3.5" fill="#2DD4BF"/>
+  <text x="67" y="474" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700">Verification Engine &amp; Tool Runners</text>
+  <text x="55" y="500" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">verification/</text>
+  <text x="207.0" y="500" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Engine &amp; method registry</text>
+  <text x="55" y="518" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">verification/runners/</text>
+  <text x="207.0" y="518" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">pytest · ruff · mypy · tsar</text>
+  <text x="55" y="536" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">verification/runners/</text>
+  <text x="207.0" y="536" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">syft SBOM &amp; SLSA gates</text>
+  <text x="55" y="554" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">verification/</text>
+  <text x="207.0" y="554" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Scenario &amp; domain dispatch</text>
+  <rect x="393" y="458" width="374" height="108" rx="8" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <rect x="393" y="458" width="374" height="24" rx="8" fill="#1B2533"/>
+  <rect x="393" y="474" width="374" height="8" fill="#1B2533"/>
+  <line x1="393" y1="482" x2="767" y2="482" stroke="#2D3A4D" stroke-width="1"/>
+  <circle cx="406" cy="470" r="3.5" fill="#2DD4BF"/>
+  <text x="416" y="474" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700">6-Phase Security Audit &amp; Multi-Agent DAG</text>
+  <text x="404" y="500" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">security_audit/</text>
+  <text x="588.0" y="500" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">19-class taxonomy &amp; ledger</text>
+  <text x="404" y="518" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">security_audit/</text>
+  <text x="588.0" y="518" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">AST sink hunt &amp; verifier</text>
+  <text x="404" y="536" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">security_audit/runtime.py</text>
+  <text x="588.0" y="536" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">OS-isolated sessions</text>
+  <text x="404" y="554" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">security_audit/sandbox.py</text>
+  <text x="588.0" y="554" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">bwrap / unshare sandbox</text>
+  <rect x="780" y="458" width="256" height="108" rx="8" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <rect x="780" y="458" width="256" height="24" rx="8" fill="#1B2533"/>
+  <rect x="780" y="474" width="256" height="8" fill="#1B2533"/>
+  <line x1="780" y1="482" x2="1036" y2="482" stroke="#2D3A4D" stroke-width="1"/>
+  <circle cx="793" cy="470" r="3.5" fill="#2DD4BF"/>
+  <text x="803" y="474" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700">External &amp; Delegated Adapters</text>
+  <text x="791" y="500" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">integrations/</text>
+  <text x="901.0" y="500" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">TSAR SARIF gate</text>
+  <text x="791" y="518" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">integrations/</text>
+  <text x="901.0" y="518" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">HTTP model adapters</text>
+  <text x="791" y="536" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">integrations/</text>
+  <text x="901.0" y="536" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Platform verifiers</text>
+  <text x="791" y="554" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">tools/</text>
+  <text x="901.0" y="554" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">sign-artifacts.py</text>
+  <line x1="205" y1="578" x2="205" y2="596" stroke="#60A5FA" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <line x1="540" y1="578" x2="540" y2="596" stroke="#60A5FA" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <line x1="875" y1="578" x2="875" y2="596" stroke="#60A5FA" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <rect x="28" y="600" width="1024" height="132" rx="10" fill="#121821" stroke="#242E3D" stroke-width="1.2"/>
+  <rect x="28" y="600" width="5" height="132" rx="2.5" fill="#60A5FA"/>
+  <text x="46" y="621" fill="#60A5FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" letter-spacing="0.7">LAYER 4 · TAMPER-EVIDENT EVIDENCE, GATE ASSESSMENT &amp; REPORTING</text>
+  <text x="1036" y="621" fill="#7D8590" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" text-anchor="end">SHA-256 Commit Binding · CycloneDX / SLSA / Cosign · Fail-Closed Gates</text>
+  <rect x="44" y="630" width="342" height="90" rx="8" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <rect x="44" y="630" width="342" height="24" rx="8" fill="#1B2533"/>
+  <rect x="44" y="646" width="342" height="8" fill="#1B2533"/>
+  <line x1="44" y1="654" x2="386" y2="654" stroke="#2D3A4D" stroke-width="1"/>
+  <circle cx="57" cy="642" r="3.5" fill="#60A5FA"/>
+  <text x="67" y="646" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700">Commit-Bound Evidence &amp; Supply Chain</text>
+  <text x="55" y="672" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">evidence/</text>
+  <text x="229.0" y="672" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Collector, Store &amp; SHA-256</text>
+  <text x="55" y="690" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">evidence/supply_chain.py</text>
+  <text x="229.0" y="690" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">SBOM · SLSA · Cosign</text>
+  <text x="55" y="708" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">.gencode-gov/</text>
+  <text x="229.0" y="708" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Pinned evidence store</text>
+  <rect x="401" y="630" width="304" height="90" rx="8" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <rect x="401" y="630" width="304" height="24" rx="8" fill="#1B2533"/>
+  <rect x="401" y="646" width="304" height="8" fill="#1B2533"/>
+  <line x1="401" y1="654" x2="705" y2="654" stroke="#2D3A4D" stroke-width="1"/>
+  <circle cx="414" cy="642" r="3.5" fill="#60A5FA"/>
+  <text x="424" y="646" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700">Readiness Scoring &amp; Gate Engine</text>
+  <text x="412" y="672" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">assessment/</text>
+  <text x="516.0" y="672" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Domain gate evaluator</text>
+  <text x="412" y="690" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">assessment/</text>
+  <text x="516.0" y="690" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Weighted readiness scorer</text>
+  <text x="412" y="708" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">assessment/</text>
+  <text x="516.0" y="708" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">PASS · FAIL · BLOCKED gates</text>
+  <rect x="720" y="630" width="316" height="90" rx="8" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <rect x="720" y="630" width="316" height="24" rx="8" fill="#1B2533"/>
+  <rect x="720" y="646" width="316" height="8" fill="#1B2533"/>
+  <line x1="720" y1="654" x2="1036" y2="654" stroke="#2D3A4D" stroke-width="1"/>
+  <circle cx="733" cy="642" r="3.5" fill="#60A5FA"/>
+  <text x="743" y="646" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700">Commit-Bound Engineering Reports</text>
+  <text x="731" y="672" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">reporting/</text>
+  <text x="867.0" y="672" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">JSON, Markdown &amp; HTML</text>
+  <text x="731" y="690" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">reports/templates/</text>
+  <text x="867.0" y="690" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Report templates</text>
+  <text x="731" y="708" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600">docs/</text>
+  <text x="867.0" y="708" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.7">Architecture &amp; guides</text>
+  <line x1="386" y1="675" x2="399" y2="675" stroke="#60A5FA" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="705" y1="675" x2="718" y2="675" stroke="#60A5FA" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <rect x="28" y="744" width="1024" height="72" rx="10" fill="#121821" stroke="#242E3D" stroke-width="1.2"/>
+  <text x="46" y="765" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.7">REPRODUCIBLE BUILD, MULTI-OS CI GATES &amp; VERIFICATION SUITES</text>
+  <rect x="46" y="772" width="164" height="34" rx="6" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <text x="54" y="786" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600">.github/workflows/</text>
+  <text x="54" y="800" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.8">21 CI/SLSA workflows</text>
+  <rect x="218" y="772" width="162" height="34" rx="6" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <text x="226" y="786" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600">pyproject.toml</text>
+  <text x="226" y="800" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.8">Package &amp; CLI metadata</text>
+  <rect x="388" y="772" width="176" height="34" rx="6" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <text x="396" y="786" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600">requirements.lock</text>
+  <text x="396" y="800" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.8">+ requirements-dev.lock</text>
+  <rect x="572" y="772" width="146" height="34" rx="6" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <text x="580" y="786" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600">Makefile · scripts/</text>
+  <text x="580" y="800" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.8">Bootstrap &amp; checks</text>
+  <rect x="726" y="772" width="156" height="34" rx="6" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <text x="734" y="786" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600">tests/ · benchmarks/</text>
+  <text x="734" y="800" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.8">100% cov &amp; perf</text>
+  <rect x="890" y="772" width="146" height="34" rx="6" fill="#161E29" stroke="#2D3A4D" stroke-width="1"/>
+  <text x="898" y="786" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600">examples/</text>
+  <text x="898" y="800" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.8">+ assets/branding/</text>
+</svg>
