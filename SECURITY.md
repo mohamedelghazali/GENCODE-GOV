@@ -1,46 +1,52 @@
 # Security Policy — GENCODE-GOV
 
-## Operational Ownership & Governance Posture
+GENCODE-GOV is a governance control plane and must never become an unmonitored attack surface. Please report security vulnerabilities **privately** rather than opening public GitHub issues.
 
-GENCODE-GOV operates a **maintainer-governed** vulnerability response process led by Repository Owner **Mohamed El Ghazali (`@mohamedelghazali`)** under [`GOVERNANCE.md`](GOVERNANCE.md), operating on a business-week engineering schedule.
+> **Verification & Operational Bounds:**
+> - **Repository-verified metadata:** [.well-known/security.txt](.well-known/security.txt) lists `mailto:m.elghazalisediki@gmail.com`, and GitHub Private Vulnerability Reporting is enabled in repository settings.
+> - **Unverifiable from repository files:** Account-level notification delivery, mailbox monitoring cadence for `m.elghazalisediki@gmail.com`, and maintainer availability cannot be independently verified from repository files.
+> - **Non-binding targets:** All response and remediation timelines in this policy are **non-binding best-effort targets**, not operational commitments, guarantees, or contractual commercial SLAs.
 
-- **No 24/7 commercial SOC**, automated pager rotation, or paid bug-bounty program is claimed.
-- All response windows below are **best-effort operational targets**, not contractual commercial SLAs.
+---
 
 ## Supported Versions
 
-| Version | Status | Notes |
-| --- | --- | --- |
-| `0.1.x` (`main`) | Supported | Security fixes and hash-pinned lockfile updates (`requirements.lock`, `requirements-dev.lock`) |
-| `< 0.1.0` | Unsupported | Upgrade to the latest `0.1.x` release |
+Only the latest `main` release line and active release tags receive security fixes.
 
-## Monitored Private Disclosure Channels
+| Version | Supported |
+| --- | --- |
+| `0.1.x` (`main`) | Yes |
+| `< 0.1.0` | No |
 
-**Do not open public GitHub Issues or Pull Requests for undisclosed security vulnerabilities.** Report suspected vulnerabilities through one of the monitored private channels below:
+---
 
-1. **Primary Channel — GitHub Private Vulnerability Reporting (Verified Enabled)**:
-   Under the repository **Security** tab -> **Report a vulnerability**, creating a private `GHSA-xxxx-xxxx-xxxx` draft advisory and temporary private collaboration workspace.
-2. **Secondary Maintainer Email**:
-   [`mailto:m.elghazalisediki@gmail.com`](mailto:m.elghazalisediki@gmail.com) (aligned with [`.well-known/security.txt`](.well-known/security.txt)).
-   - Do **not** include live secrets, API keys, or production credentials.
-   - Do **not** assume PGP encryption unless a verified public key is explicitly published in this repository.
+## Private Disclosure Channels
 
-## Best-Effort Response Targets
+1. **GitHub Private Vulnerability Reporting (Preferred):** Submit a private report via the repository **Security** tab (`Advisories` -> `Report a vulnerability`, enabled in repository settings).
+2. **Direct Security Contact (Fallback):** Email **`mailto:m.elghazalisediki@gmail.com`** (matching [.well-known/security.txt](.well-known/security.txt)).
 
-These are realistic best-effort operational targets on a business-week engineering schedule, not contractual commercial SLAs:
+---
 
-| Severity | Examples | Acknowledgment Target | Remediation Target (after confirmed triage) |
+## Best-Effort Target Response Windows
+
+*Note: These timelines are strictly non-binding best-effort targets and depend on maintainer availability.*
+
+| Severity | Examples | Target Acknowledgment | Target Remediation |
 | --- | --- | --- | --- |
-| **Critical** | RCE in CLI/engine on an untrusted target repo, `SandboxExecutor` escape, workspace path traversal, evidence/attestation forgery, or signing compromise | **2 business days** | **7–14 calendar days** |
+| **Critical** | RCE in CLI/engine on an untrusted target repo, `SandboxExecutor` escape, workspace path traversal, tampering with hash-based evidence or commit-bound human-review attestations, or compromise of cryptographic release-signing keys | **2 business days** | **7–14 calendar days** |
 | **High** | Fail-open gate bypass converting `FAIL`/`BLOCKED` to `PASS`, `O_NOFOLLOW`/`dir_fd` race, unauthorized rule/schema weakening, or supply-chain/lockfile verification bypass | **3 business days** | **14–30 calendar days** |
 | **Medium** | Local CLI parser DoS or non-critical validation bypass | **5 business days** | **30–60 calendar days** |
 | **Low / Hardening** | Defense-in-depth improvements or low-impact hardening | **10 business days** | **Next scheduled minor release (<= 90 days)** |
 
 For the full 10-section operational runbook, see [docs/VULNERABILITY_RESPONSE.md](docs/VULNERABILITY_RESPONSE.md).
 
+---
+
 ## Scope
 
 Covers GENCODE-GOV itself — the repository, CLI, engine, schemas, workflows, and distribution artifacts. Security issues in projects governed by GENCODE-GOV are their maintainers' responsibility unless caused by a GENCODE-GOV rule or tool.
+
+---
 
 ## Out of Scope
 
@@ -48,12 +54,14 @@ Covers GENCODE-GOV itself — the repository, CLI, engine, schemas, workflows, a
 - Vulnerabilities requiring physical access without a relevant software attack path.
 - Vulnerabilities in AI model providers or third-party services outside GENCODE-GOV's control.
 
+---
+
 ## Coordinated Disclosure
 
-GENCODE-GOV follows a **90-calendar-day** coordinated disclosure window (extendable by **+30 calendar days** by mutual agreement) and credits reporters in release notes and published advisories unless anonymity is requested.
+GENCODE-GOV aims to follow a **90-calendar-day** coordinated disclosure window (extendable by **+30 calendar days** by mutual agreement) and credits reporters in release notes and published advisories unless anonymity is requested.
+
+---
 
 ## Security Metadata
 
-- Security contact: [`.well-known/security.txt`](.well-known/security.txt)
-- SBOM: CycloneDX SBOM artifacts (`json` / `xml`) intended for publication with releases; implementation status must be verified per release.
-- SLSA provenance: generated by the tagged-release workflow when that workflow completes successfully.
+See [.well-known/security.txt](.well-known/security.txt) for machine-readable disclosure metadata.

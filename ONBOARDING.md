@@ -8,12 +8,29 @@ This guide provides a **6-step enterprise adoption and CI merge-gate workflow** 
 
 Use Python `3.11`–`3.13` in an isolated virtual environment and install from the SHA-256 hash-locked dependency files ([requirements.lock](requirements.lock) and [requirements-dev.lock](requirements-dev.lock)):
 
+**Linux / macOS (Bash):**
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install --require-hashes -r requirements.lock
-python -m pip install --no-deps -e .
-gencode-gov version
+python -m pip install --upgrade pip
+pip install --require-hashes -r requirements.lock
+pip install --no-deps .
+gencode-gov version --json
+gencode-gov doctor
+gencode-gov validate
+```
+
+**Windows (PowerShell):**
+
+```powershell
+Set-Location GENCODE-GOV
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install --require-hashes -r requirements.lock
+pip install --no-deps .
+gencode-gov version --json
 gencode-gov doctor
 gencode-gov validate
 ```
@@ -42,106 +59,119 @@ npx skills add . --yes
 
 Initialize the project governance profile and configure freshness, architecture boundaries, and expiring waivers:
 
+1. Initialize `.gencode-gov/project.yaml`:
+   ```bash
+   gencode-gov init --project .
+   ```
+2. Configure `.gencode-gov/project.yaml` for your repository:
+   - `profile`: `baseline`, `strict`, or `regulated`
+   - `freshness`: commit-bound evidence validity windows
+   - `architecture_contract`: layer dependency boundaries and prohibited patterns
+   - `waivers`: time-bounded exceptions with owner, justification, and expiration date (expired waivers fail-closed)
+
+---
+
+## Step 4: Evidence Generation & Human-Review Attestations
+
+Rules requiring human judgment (such as `SE-ARC-001`) demand **commit-bound human-review attestations** recorded via `gencode-gov attest`:
+
 ```bash
-gencode-gov project init --profile enterprise
+gencode-gov attest . --rule SE-ARC-001 --reviewer "Jane Doe <jane.doe@example.com>" --role "staff-architect" --rationale "Reviewed ADR-012 trust boundaries and failure modes against HEAD." --artifact .gencode-gov/project.yaml --expires-days 30
 ```
 
-Available profiles include `enterprise`, `api-service`, and `safety-critical`. Review and maintain:
+- **Required flags:**
+  - `--rule`: repeatable `SE-*` rule ID (e.g., `SE-ARC-001`)
+  - `--reviewer`: human reviewer identity (2–128 chars; enforced with anti-bot/agent guards)
+  - `--role`: approver role (2–128 chars)
+  - `--rationale`: review justification (10–4000 chars)
+- **Optional inputs:**
+  - `project`: target project directory (default `.`)
+  - `--artifact`: relative path to an artifact whose SHA-256 hash is recorded in the attestation
+  - `--expires-days`: validity window in days (1–90, default `30`)
+  - `--commit`: 40-char commit SHA (default `HEAD`)
+  - `--json`: emit machine-readable JSON output
 
-- `.gencode-gov/config.yaml` — evidence freshness windows, runtime defaults, and fail-closed thresholds.
-- `.gencode-gov/architecture-contracts.yaml` — allowed/forbidden module dependencies and boundary contracts.
-- [system/policies/exceptions/registry.yaml](system/policies/exceptions/registry.yaml) — time-bounded, expiring waivers for **non-critical** rules only (critical security/integrity gates cannot be waived).
+> **Integrity Evidence vs. Cryptographic Digital Signatures:** `gencode-gov attest` records SHA-256 artifact hashes and `commit_sha` integrity evidence bound to the reviewed commit, not asymmetric cryptographic digital signatures (there is no asymmetric key signing in `attestation.py`).
+
+- Attestations are bound to the target commit SHA (`commit_sha`) and expire automatically after `--expires-days`.
+- Bot, AI, or automated reviewer identities are explicitly rejected by anti-bot/agent validation.
 
 ---
 
-## Step 4: Out-of-Band Verification, Human Review Attestation, and Multi-Agent Audit
+## Step 5: Deterministic Assessment & Multi-Format Reporting
 
-Run out-of-band verification against a clean 40-character Git `HEAD` `commit_sha`:
+Run a full fail-closed assessment and generate audit-ready reports:
 
 ```bash
-gencode-gov verify
-gencode-gov audit run \
-  --execution-mode multi_agent_independent_sessions \
-  --runtime python-isolated-worker
-gencode-gov attest
-gencode-gov assess
+gencode-gov assess . --json
+gencode-gov report . --format json --output .gencode-gov/reports/report.json
+gencode-gov report . --format sarif --output .gencode-gov/reports/gate.sarif
+gencode-gov report . --format markdown --output .gencode-gov/reports/summary.md
 ```
 
-- `gencode-gov verify` binds checks to the current clean `HEAD` commit.
-- `multi_agent_independent_sessions` enforces OS-isolated worker processes (`pid != os.getpid()`) with distinct hunter and verifier `session_id`s (see [SECURITY_AGENTS.md](SECURITY_AGENTS.md) and [AGENTS.md](AGENTS.md)).
-- `gencode-gov attest` records signed/structured human-review attestations for hybrid human-review rules.
-- `gencode-gov assess` evaluates all gates and fails closed on `FAIL` or `BLOCKED`.
+- Exit code `0` (`PASS`) allows merge; non-zero (`FAIL` / `BLOCKED`) blocks merge.
+- Reports are written to `.gencode-gov/reports/` in Markdown, JSON, and SARIF formats.
 
 ---
 
-## Step 5: Tamper-Evident Evidence, CycloneDX SBOM, SLSA/Sigstore, and Reporting
+## Step 6: CI Merge-Gate Workflow (GitHub Actions)
 
-All gate outputs are written as tamper-evident records under `.gencode-gov/evidence/` (`EVID-GENCODE-GOV-*.json`) pinned to the exact 40-char `commit_sha` and SHA-256 file digests.
-
-- **CycloneDX SBOM Commit Binding:** SBOM artifacts (`json` / `xml`) bind `gencode-gov:commit-sha` and `gencode-gov:generator` metadata to the audited commit.
-- **SLSA / Sigstore Verification:** Supply-chain verifiers (`syft`, `slsa-verifier`, `cosign`) are invoked when configured and resolve fail-closed to `BLOCKED` if missing.
-- **Multi-Format Reporting:** Generate reports in `json`, `markdown`, `html`, and `sarif` under `.gencode-gov/reports/` for CI annotations and audit archives.
-
----
-
-## Step 6: GitHub Actions Pull-Request Gate & Phased Enterprise Rollout
-
-### Copy-Pasteable GitHub Actions PR Gate
-
-Per `SE-DEV-002`, pin every GitHub Action to an immutable 40-character commit SHA and block merge on `FAIL` or `BLOCKED`:
+Add `.github/workflows/gencode-gov-gate.yml` to your repository using SHA-pinned third-party Actions and least-privilege `permissions`:
 
 ```yaml
-name: gencode-gov-pr-gate
+name: GENCODE-GOV Merge Gate
 
 on:
   pull_request:
+  push:
     branches: [main]
 
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   governance-gate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@<40-char-commit-sha>
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@<40-char-commit-sha>
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
       - name: Install hash-locked GENCODE-GOV
         run: |
-          python -m pip install --require-hashes -r requirements.lock
-          python -m pip install --no-deps -e .
+          python -m pip install --upgrade pip
+          pip install --require-hashes -r requirements.lock
+          pip install --no-deps .
 
-      - name: Run doctor, validate, verify, and assess
-        run: |
-          gencode-gov doctor
-          gencode-gov validate
-          gencode-gov verify
-          gencode-gov audit run \
-            --execution-mode multi_agent_independent_sessions \
-            --runtime python-isolated-worker
-          gencode-gov assess --format sarif --output .gencode-gov/reports/gate.sarif
+      - name: Run GENCODE-GOV Gate
+        run: gencode-gov assess .
 
-      - name: Upload evidence and reports
+      - name: Generate Governance Reports
         if: always()
-        uses: actions/upload-artifact@<40-char-commit-sha>
+        run: |
+          mkdir -p .gencode-gov/reports
+          gencode-gov report . --format json --output .gencode-gov/reports/report.json
+          gencode-gov report . --format sarif --output .gencode-gov/reports/gate.sarif
+
+      - name: Upload Governance Reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: gencode-gov-artifacts
-          path: |
-            .gencode-gov/evidence/
-            .gencode-gov/reports/
+          name: gencode-gov-reports
+          path: .gencode-gov/reports/
 ```
 
-### Phased Enterprise Rollout Path
+---
 
-1. **Phase 1 — Visibility:** Deploy `gencode-gov doctor`, `gencode-gov validate`, and `gencode-gov assess` as non-blocking PR checks while teams baseline `.gencode-gov/architecture-contracts.yaml` and reports.
-2. **Phase 2 — Evidence Closure:** Enable `multi_agent_independent_sessions`, `gencode-gov attest` for hybrid rules, and time-bounded waivers in [system/policies/exceptions/registry.yaml](system/policies/exceptions/registry.yaml).
-3. **Phase 3 — Enforced Branch Protection:** Require the `gencode-gov-pr-gate` status check on protected branches so `FAIL` or `BLOCKED` blocks merge automatically.
+## Multi-Repository Rollout Playbook
 
-See also: [COMPATIBILITY.md](COMPATIBILITY.md), [SECURITY.md](SECURITY.md), and [SECURITY_AGENTS.md](SECURITY_AGENTS.md).
+1. **Phase 1 — Pilot (`baseline`):** Run `gencode-gov assess` in CI reporting mode and resolve schema/tooling gaps.
+2. **Phase 2 — Strict Enforcement (`strict`):** Enable required merge-gate checks and **commit-bound human-review attestations** (`gencode-gov attest . --rule SE-ARC-001 --reviewer "..." --role "..." --rationale "..."`).
+3. **Phase 3 — Regulated Scale (`regulated`):** Enforce full architecture contracts, zero expired waivers, and automated SARIF archival across all production repositories.
