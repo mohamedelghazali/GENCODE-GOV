@@ -37,8 +37,9 @@ jobs:
           fi
           python scripts/dependencies/lock_dependencies.py install --target runtime
           gencode-gov version
-          gencode-gov doctor || true
+          gencode-gov doctor
           gencode-gov validate
+          gencode-gov audit runtimes --json
         continue-on-error: false
 
   wheel-install:
@@ -58,7 +59,8 @@ jobs:
           python -m pip install --no-deps dist/*.whl
           python -m pip check
           gencode-gov version
-          gencode-gov doctor || true
+          gencode-gov doctor
+          gencode-gov audit runtimes --json
           project_dir="$(mktemp -d)"
           gencode-gov project init "$project_dir" --name "Wheel Smoke Test" --profile api-service
           test -f "$project_dir/.gencode-gov/project.yaml"
@@ -81,5 +83,6 @@ jobs:
       - name: Verify core commands work without network
         run: |
           gencode-gov version
-          gencode-gov doctor || true
+          gencode-gov doctor
           gencode-gov validate
+          gencode-gov audit runtimes --json
