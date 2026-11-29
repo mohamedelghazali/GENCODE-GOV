@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/branding/gencode-gov-logo.png" alt="GENCODE-GOV — Govern AI-Generated Code. Assure Engineering Integrity." width="560" />
+  <img src="assets/branding/gencode-gov-logo .png" alt="GENCODE-GOV — Govern AI-Generated Code. Assure Engineering Integrity." width="560" />
 </p>
 
 # GENCODE-GOV
