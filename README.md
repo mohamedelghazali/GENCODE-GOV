@@ -16,6 +16,11 @@
 [![Self-Governance](https://github.com/mohamedelghazali/GENCODE-GOV/actions/workflows/self-test.yml/badge.svg?branch=main)](https://github.com/mohamedelghazali/GENCODE-GOV/actions/workflows/self-test.yml)
 [![Installation Test](https://github.com/mohamedelghazali/GENCODE-GOV/actions/workflows/installation-test.yml/badge.svg?branch=main)](https://github.com/mohamedelghazali/GENCODE-GOV/actions/workflows/installation-test.yml)
 
+<p align="center">
+  <sub><strong>Supported Operating Systems</strong></sub><br />
+  <img src="assets/branding/icons/linux.svg" alt="Linux" title="Linux" width="28" height="28" align="absmiddle" />&nbsp;<strong>Linux</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="assets/branding/icons/windows.svg" alt="Windows" title="Windows" width="28" height="28" align="absmiddle" />&nbsp;<strong>Windows</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="assets/branding/icons/macos.svg" alt="macOS" title="macOS" width="28" height="28" align="absmiddle" />&nbsp;<strong>macOS</strong>
+</p>
+
 </div>
 
 ## 1. Overview
@@ -233,66 +238,6 @@ When invoked with `--execution-mode multi_agent_independent_sessions`:
 - **Tamper-Evident Evidence Store (`.gencode-gov/evidence/`)**: Records `evidence_id` (`EVID-GENCODE-GOV-...`), `source` (`gencode-gov`, `tsar`, or `external-tool`), `source_version`, 40-char `commit_sha`, UTC timestamp, status, rule IDs, and SHA-256 artifact digests.
 - **Cryptographic Supply-Chain Re-Verification (`src/gencode_gov/evidence/supply_chain.py`)**: `SyftRunner` binds CycloneDX (`1.4`-`1.7`) SBOMs to `commit_sha` via `gencode-gov:commit-sha`, and `SupplyChainAttestationRunner` re-verifies SLSA provenance (`slsa-verifier`) and keyless Sigstore bundles (`cosign`) pinned to `https://github.com/mohamedelghazali/GENCODE-GOV` before accepting `PASS` release evidence.
 - **Multi-Format Engineering Reports**: `gencode-gov report` aggregates integrity-checked evidence for a single commit into `report.json` (`schemas/report.schema.json`) or `report.md`, folding unassessed sections to `BLOCKED` (`PENDING_EVIDENCE`).
-
-## 10. Installation & Quickstart (Python Verification Engine)
-
-### Supported Platforms
-
-<table>
-  <thead>
-    <tr>
-      <th align="center">Platform</th>
-      <th align="left">Support Status</th>
-      <th align="left">Verified CI Matrix</th>
-      <th align="left">Compatibility Scope &amp; Verified Boundaries</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center" valign="middle">
-        <img src="assets/branding/icons/linux.svg" alt="Linux (Tux)" width="36" height="36" /><br />
-        <strong>Linux</strong>
-      </td>
-      <td align="left" valign="middle"><strong>Fully&nbsp;supported&nbsp;and&nbsp;tested</strong></td>
-      <td align="left" valign="middle">All&nbsp;21&nbsp;workflows<br />(<code>ubuntu&#8209;latest</code>,&nbsp;Python&nbsp;<code>3.11</code>–<code>3.13</code>)</td>
-      <td align="left" valign="middle">Complete CLI, governance, <code>pytest</code> (<code>100%</code> coverage), <code>Makefile</code>, <code>bootstrap.sh</code>, SBOM/SLSA, TSAR, POSIX <code>O_NOFOLLOW</code>/<code>dir_fd</code>/<code>resource</code> limits, and <code>bwrap</code> / <code>unshare -r --net</code> sandbox isolation (fails closed to <code>BLOCKED</code> if restricted).</td>
-    </tr>
-    <tr>
-      <td align="center" valign="middle">
-        <img src="assets/branding/icons/windows.svg" alt="Windows" width="36" height="36" /><br />
-        <strong>Windows</strong>
-      </td>
-      <td align="left" valign="middle"><strong>Supported&nbsp;with&nbsp;limitations</strong></td>
-      <td align="left" valign="middle"><code>Installation&nbsp;Test</code><br />(<code>windows&#8209;latest</code>,&nbsp;Python&nbsp;<code>3.11</code>–<code>3.13</code>)</td>
-      <td align="left" valign="middle">Core CLI (<code>version</code>, <code>doctor</code>, <code>validate</code>), <code>requirements.lock</code> (<code>colorama</code> <code>win32</code> marker), Agent Skills (<code>npx skills</code>), and <code>bootstrap.ps1</code> / <code>bootstrap.py</code> work natively. <code>gencode-gov audit</code> (<code>sandbox.py</code>) imports Unix-only <code>resource</code> and requires POSIX/Linux sandboxing; <code>Makefile</code> assumes <code>.venv/bin</code> (use <code>.venv\Scripts\activate</code> or WSL2); full <code>pytest</code> runs on <code>ubuntu-latest</code> only in CI.</td>
-    </tr>
-    <tr>
-      <td align="center" valign="middle">
-        <img src="assets/branding/icons/macos.svg" alt="macOS (Apple)" width="36" height="36" /><br />
-        <strong>macOS</strong>
-      </td>
-      <td align="left" valign="middle"><strong>Supported&nbsp;with&nbsp;limitations</strong></td>
-      <td align="left" valign="middle"><code>Installation&nbsp;Test</code><br />(<code>macos&#8209;latest</code>,&nbsp;Python&nbsp;<code>3.11</code>–<code>3.13</code>)</td>
-      <td align="left" valign="middle">Core CLI (<code>version</code>, <code>doctor</code>, <code>validate</code>), hash-pinned lockfiles, <code>Makefile</code>, <code>bootstrap.sh</code> / <code>bootstrap.py</code>, Agent Skills (<code>npx skills</code>), and POSIX <code>O_NOFOLLOW</code>/<code>dir_fd</code>/<code>resource</code> primitives are supported. Dynamic <code>SandboxExecutor</code> network-namespace isolation (<code>bwrap</code> / <code>unshare -r --net</code>) is Linux-only and fails closed to <code>BLOCKED</code> on Darwin; full <code>pytest</code> and SBOM/SLSA/TSAR suites run on <code>ubuntu-latest</code> only in CI.</td>
-    </tr>
-  </tbody>
-</table>
-
-- **Python**: `>=3.11, <3.14` (`3.11`, `3.12`, and `3.13` across Linux, macOS, and Windows)
-- **Git**: Required on `PATH` for commit-SHA binding and working-tree cleanliness checks
-
-```bash
-git clone https://github.com/mohamedelghazali/GENCODE-GOV
-cd GENCODE-GOV
-python3 -m venv .venv
-source .venv/bin/activate # Windows: .venv\Scripts\activate
-python -m pip install --upgrade pip
-pip install -e ".[dev]"
-
-gencode-gov version
-gencode-gov doctor
-gencode-gov validate
-```
 
 ## 11. Verified CLI Usage Examples
 
