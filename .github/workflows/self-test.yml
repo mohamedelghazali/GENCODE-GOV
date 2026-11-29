@@ -42,13 +42,15 @@ jobs:
 
       - name: Run GENCODE-GOV inspect on itself
         run: gencode-gov inspect . --json > /tmp/inspect.json && cat /tmp/inspect.json
+        
       - name: Run GENCODE-GOV drift check
         run: gencode-gov drift --no-persist --json > /tmp/drift.json && cat /tmp/drift.json
         
       - name: Run GENCODE-GOV audit runtime detection
-         run: gencode-gov audit runtimes --json > /tmp/runtimes.json && cat /tmp/runtimes.json
+        run: gencode-gov audit runtimes --json > /tmp/runtimes.json && cat /tmp/runtimes.json
+        
       - name: Run GENCODE-GOV verify --domain testing
-         run: gencode-gov verify . --domain testing
+        run: gencode-gov verify . --domain testing
 
       - name: Upload inspection artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
