@@ -40,9 +40,9 @@ Reconciling [manifest/integrations.yaml](manifest/integrations.yaml) and [manife
 
 | Operating System | Python Support | CI Verification Scope | Sandbox & Fail-Closed Behavior |
 | --- | --- | --- | --- |
-| **Linux (`ubuntu-latest`)** | `3.11`–`3.13` | **Fully supported** across all 21 workflows | Full POSIX `O_NOFOLLOW`, `dir_fd`, `resource` rlimits, and Linux network-namespace isolation (`bwrap` / `unshare -r --net`); if namespace creation is denied, `SandboxExecutor` fails closed to `BLOCKED` |
+| **Linux (`ubuntu-latest`)** | `3.11`–`3.13` | **Fully supported** across all 20 workflows | Full POSIX `O_NOFOLLOW`, `dir_fd`, `resource` rlimits, and Linux network-namespace isolation (`bwrap` / `unshare -r --net`); if namespace creation is denied, `SandboxExecutor` fails closed to `BLOCKED` |
 | **macOS** | `3.11`–`3.13` | Verified in `installation-test.yml` | Core CLI and Agent Skills supported; Linux network-namespace sandboxing resolves fail-closed to `BLOCKED` |
-| **Windows** | `3.11`–`3.13` | Verified in `installation-test.yml` | Core CLI and Agent Skills supported; Linux network-namespace sandboxing resolves fail-closed to `BLOCKED` |
+| **Windows** | `3.11`-`3.13` | Verified in `installation-test.yml` (core CLI + audit runtimes) | Core CLI, Agent Skills, and deterministic single-process audit/runtime detection supported; POSIX rlimit and Linux network-namespace `SandboxExecutor` sessions fail closed to `BLOCKED` |
 
 Multi-agent independent session mode (`--execution-mode multi_agent_independent_sessions`) requires at least two completed OS-isolated sessions (`pid != os.getpid()`) with distinct discovery and verification `session_id`s.
 
