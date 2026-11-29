@@ -1,42 +1,66 @@
 # COMPATIBILITY
 
-## Purpose
+GENCODE-GOV distinguishes **declaration and file installation** from **runtime verification**. Do not infer that an external AI coding agent discovered, loaded, or obeyed governance instructions merely because files exist on disk.
 
-This guide documents the **GENCODE-GOV** runtime foundation, platform verification bounds, Agent Skills compatibility, and fail-closed execution posture.
+Canonical contracts are declared in [manifest/compatibility.yaml](manifest/compatibility.yaml) and [manifest/integrations.yaml](manifest/integrations.yaml).
 
-## Supported Runtime & Verification Procedure
+---
 
-1. Use Python `>=3.11, <3.14` (`3.11`, `3.12`, or `3.13`) in an isolated virtual environment across Linux, macOS, or Windows.
-2. Install the package and development dependencies (`pip install -e ".[dev]"`).
-3. Run `gencode-gov version`, `gencode-gov doctor`, `gencode-gov validate`, and `pytest`.
-4. Inspect outputs and preserve commit-bound artifacts under `.gencode-gov/evidence/` where appropriate.
-5. Treat missing dependencies, unavailable external agent binaries, unavailable OS sandbox isolation (`bwrap` or `unshare -r --net`), and incomplete integrations as `BLOCKED` or `needs_validation` rather than `PASS`.
+## Six-Tier Integration & Evidence Maturity Model
 
-## Agent Skills Ecosystem Compatibility (`npx skills`)
+Grounded in [manifest/integrations.yaml](manifest/integrations.yaml) and `src/gencode_gov/core/constants.py` (`VERIFICATION_LEVELS = ("installed", "discoverable", "activated", "configured", "verified")`, preceded by `declared`):
 
-- `skills/gencode-gov/` (together with its bundled `references/` directory and the 9 companion specialist skills under `skills/`) conforms to the open Agent Skills `SKILL.md` format (`npx skills` / Node.js `>=22.20`).
-- Project-scoped installation (`npx skills add https://github.com/mohamedelghazali/GENCODE-GOV`) stages skills under `.agents/skills/` and records commit and SHA-256 file digests in `skills-lock.json`.
-- User-level persistent installation (`npx skills add https://github.com/mohamedelghazali/GENCODE-GOV --skill gencode-gov -g`) stages skills into supported user-scope agent directories (such as `~/.claude/skills/`, `~/.codex/skills/`, `~/.cursor/skills/`, and `~/.gemini/skills/`).
-- Persistent discovery and automatic skill consultation apply only to coding agents and environments that support the Agent Skills specification or configured instruction files; agents without persistent skill support must be given the conversation-scoped adoption prompt explicitly.
+| Tier | Level | What Is Proven | What Is NOT Proven |
+| --- | --- | --- | --- |
+| **0** | `declared` | Cataloged in `manifest/`, `integrations/`, or docs | Zero host files, binaries, or runtime behavior proven |
+| **1** | `installed` | Files or wheel staged on disk with SHA-256 digests in `skills-lock.json` or `gencode-gov version` | Never proves an external AI agent discovered, loaded, or obeyed them |
+| **2** | `discoverable` | CLI binary found on `PATH` in `gencode-gov audit runtimes --json` or client lookup path matched | Does not prove session activation, rules compliance, or valid execution |
+| **3** | `activated` | Governance `SKILL.md` + `references/` or session prompt loaded into active session context | Does not prove behavioral compliance or clean-commit evidence |
+| **4** | `configured` | `.gencode-gov/project.yaml`, `.gencode-gov/config.yaml`, schemas, rules, and local tools pass `gencode-gov doctor` and `gencode-gov validate` | Does not prove out-of-band `PASS` on a specific target `HEAD` commit |
+| **5** | `verified` | Out-of-band execution against a clean 40-char Git `HEAD` `commit_sha` producing SHA-256-pinned `EVID-GENCODE-GOV-*.json` `PASS` records and distinct hunter/verifier `session_id`s | Applies strictly **per commit and runtime** — never provider-wide |
 
-## Security Audit & Multi-Agent Orchestration Compatibility
+---
 
-- `gencode-gov audit` preserves domain verification (`gencode-gov audit examples/minimal-project --domain testing`) alongside `plan`, `run`, `resume`, `runtimes`, `status`, `coverage`, `verify-findings`, `validate`, `report`, `compare`, and `reassess`.
-- Dynamic local security verification requires POSIX `O_NOFOLLOW`, `dir_fd`, `resource` rlimits, and Linux network-namespace isolation (`bwrap` or `unshare -r --net`). On hosts or containers where network-namespace creation is denied, `SandboxExecutor` fails closed to `BLOCKED` while static/structural source review remains available without fabricating sandbox claims.
-- Multi-agent independent session mode (`--execution-mode multi_agent_independent_sessions`) requires at least two completed OS-isolated sessions (`pid != os.getpid()`) with distinct discovery and verification `session_id`s. Unavailable external vendor CLIs (`claude-cli`, `codex-cli`, `gemini-cli`) fail closed (`BLOCKED`, exit `1`).
+## Honest Integration Verification Matrix
+
+Reconciling [manifest/integrations.yaml](manifest/integrations.yaml) and [manifest/compatibility.yaml](manifest/compatibility.yaml):
+
+| Integration / Runtime | Mechanism | Current Verification Tier | Evidence & Fail-Closed Behavior |
+| --- | --- | --- | --- |
+| `python-isolated-worker` | `IsolatedSubprocessWorkerRuntime` (`pid != os.getpid()`) | **`verified` in CI** | Verified on `ubuntu-latest` across Python `3.11`–`3.13` |
+| `command` | `ExternalCliAgentRuntime` (`--agent-cmd` / `GENCODE_GOV_AGENT_CMD`) | **`verified` (adapter isolation & protocol in CI)** | Process isolation and JSON/evidence protocol verified; model reasoning depends on the user-supplied command |
+| External vendor CLIs (`claude-cli`, `codex-cli`, `gemini-cli`) | Capability probe on `PATH` | **`discoverable` / Fail-Closed (`BLOCKED`, exit `1`)** | Probed on `PATH`; not executed against proprietary cloud APIs in public CI |
+| Packaged model & platform scaffolds | [manifest/integrations.yaml](manifest/integrations.yaml): 8 model profiles (Tier 1: `claude`, `openai-o`, `gpt`, `gemini`, `kimi`; Tier 2: `deepseek-coder`, `code-llama`, `qwen-coder`) + `github-copilot` (capped at `max_verification_level: configured`) + `generic-agents` (`manual`) | **`declared` / `configured` scaffolds** | Zero provider-wide behavioral compliance is claimed |
+| Open `Agent Skills` & `AGENTS.md` | `skills/gencode-gov/` + 9 domain skills via `npx skills` (Node.js `>=22.20`) and [AGENTS.md](AGENTS.md) | **`installed` & Parity-Validated** | Staged and parity-checked against `src/gencode_gov/resources/agent_pack/` |
+| Delegated security gate & supply-chain verifiers | `TSAR >= 1.1.0`, `syft`, `slsa-verifier`, `cosign` | **`configured` / `verified` in E2E CI** | Resolves fail-closed to `BLOCKED` when external binaries are absent |
+
+---
+
+## OS Compatibility Matrix
+
+| Operating System | Python Support | CI Verification Scope | Sandbox & Fail-Closed Behavior |
+| --- | --- | --- | --- |
+| **Linux (`ubuntu-latest`)** | `3.11`–`3.13` | **Fully supported** across all 21 workflows | Full POSIX `O_NOFOLLOW`, `dir_fd`, `resource` rlimits, and Linux network-namespace isolation (`bwrap` / `unshare -r --net`); if namespace creation is denied, `SandboxExecutor` fails closed to `BLOCKED` |
+| **macOS** | `3.11`–`3.13` | Verified in `installation-test.yml` | Core CLI and Agent Skills supported; Linux network-namespace sandboxing resolves fail-closed to `BLOCKED` |
+| **Windows** | `3.11`–`3.13` | Verified in `installation-test.yml` | Core CLI and Agent Skills supported; Linux network-namespace sandboxing resolves fail-closed to `BLOCKED` |
+
+Multi-agent independent session mode (`--execution-mode multi_agent_independent_sessions`) requires at least two completed OS-isolated sessions (`pid != os.getpid()`) with distinct discovery and verification `session_id`s.
+
+---
 
 ## Core API & Artifact Contracts
 
-Canonical entrypoints and artifact locations are declared in `manifest/compatibility.yaml`:
+Canonical entrypoints, frozen APIs (`4`), schemas (`15`), report formats (`4`: `json`, `markdown`, `html`, `sarif`), and CycloneDX SBOM formats (`2`: `json`, `xml`) are declared in [manifest/compatibility.yaml](manifest/compatibility.yaml):
 
 | Surface | Canonical Identifier / Path | Notes |
-| :--- | :--- | :--- |
-| Python package | `src/gencode_gov/` (`import gencode_gov`) | Frozen entrypoints: `src/gencode_gov/cli.py::main`, `src/gencode_gov/config.py::load_manifest`, `src/gencode_gov/evidence/store.py::read_evidence`, `src/gencode_gov/assessment/gates.py::evaluate` |
+| --- | --- | --- |
+| Python package (`4` `frozen_apis`) | `src/gencode_gov/` (`import gencode_gov`) | Frozen entrypoints: `src/gencode_gov/cli.py::main`, `src/gencode_gov/config.py::load_manifest`, `src/gencode_gov/evidence/store.py::read_evidence`, `src/gencode_gov/assessment/gates.py::evaluate` |
 | CLI command | `gencode-gov` | Installed via `pyproject.toml` `[project.scripts]` |
 | Workspace directory | `.gencode-gov/` | Contains `project.yaml`, `config.yaml`, `evidence/`, `reports/`, `state/`, and `agent-pack/` |
 | Primary Agent Skill | `skills/gencode-gov/` (`name: gencode-gov`) | Includes `SKILL.md` and self-contained `references/` for `npx skills add` |
 | Base exception | `GencodeGovError` (`GENCODE_GOV_ERROR`) | Defined in `src/gencode_gov/core/errors.py` |
+| Schemas & Reports | `schemas/` (`15` schemas) | `4` report formats (`json`, `markdown`, `html`, `sarif`); `2` CycloneDX SBOM formats (`json`, `xml`) |
 | Evidence & SBOM keys | `source: "gencode-gov"`, `EVID-GENCODE-GOV-*`, `gencode-gov:commit-sha`, `gencode-gov:generator` | Validated by `schemas/evidence.schema.json` and `supply_chain.py` |
 | Environment variables | `GENCODE_GOV_ROOT`, `GENCODE_GOV_AGENT_CMD`, `GENCODE_GOV_AGENT_SESSION_ID`, `GENCODE_GOV_TASK_FILE`, `GENCODE_GOV_SANDBOX` | Validated fail-closed in `config.py`, `runtime.py`, and `sandbox.py` |
 
-Do not infer that an external AI coding agent discovered or obeyed governance instructions merely because files exist on disk. Verify discovery, activation, persistence, and behavioral compliance per product version.
+See also: [SECURITY_AGENTS.md](SECURITY_AGENTS.md) and [ONBOARDING.md](ONBOARDING.md).

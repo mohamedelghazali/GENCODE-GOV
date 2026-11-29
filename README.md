@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/branding/gencode-gov-logo .png" alt="GENCODE-GOV — Govern AI-Generated Code. Assure Engineering Integrity." width="520" />
+<img src="assets/branding/gencode-gov-logo.png" alt="GENCODE-GOV — Govern AI-Generated Code. Assure Engineering Integrity." width="520" />
 
 # GENCODE-GOV
 
@@ -21,6 +21,14 @@
   <img src="assets/branding/icons/linux.svg" alt="Linux" title="Linux" width="28" height="28" align="absmiddle" />&nbsp;<strong>Linux</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="assets/branding/icons/windows.svg" alt="Windows" title="Windows" width="28" height="28" align="absmiddle" />&nbsp;<strong>Windows</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="assets/branding/icons/macos.svg" alt="macOS" title="macOS" width="28" height="28" align="absmiddle" />&nbsp;<strong>macOS</strong>
 </p>
 
+<p align="center">
+  <a href="#2-adopting-gencode-gov-in-ai-agent-workflows">Agent Adoption</a> ·
+  <a href="#5-architecture-overview">Architecture</a> ·
+  <a href="#8-agent-compatibility--six-tier-evidence-maturity">Compatibility Tiers</a> ·
+  <a href="#11-enterprise-onboarding--ci-integration">Enterprise Onboarding</a> ·
+  <a href="#12-ecosystem-positioning--comparison">Ecosystem Comparison</a> ·
+  <a href="SECURITY.md">Security Policy</a>
+</p>
 </div>
 
 ## 1. Overview
@@ -129,6 +137,8 @@ GENCODE-GOV separates **normative governance definitions** (YAML/JSON/Markdown c
 ```text
 GENCODE-GOV/
 ├── AGENTS.md                       # Root operational contract for AI coding agents
+├── ONBOARDING.md                    # Enterprise onboarding & CI/CD integration path
+├── SECURITY.md                      # Security policy, vulnerability reporting & SLAs
 ├── SECURITY_AGENTS.md              # Untrusted-agent threat posture & security boundaries
 ├── COMPATIBILITY.md                # Runtime limits, sandbox posture & compatibility matrix
 ├── GOVERNANCE.md                   # Governance model, decision authority & change control
@@ -143,7 +153,7 @@ GENCODE-GOV/
 ├── manifest/                       # Authoritative system, product, language & integration index
 ├── system/                         # Engineering charter, enforcement model, policies & risk criteria
 ├── rules/                          # Normative SE-* YAML rules across 16 engineering domains
-├── schemas/                        # 12 Draft 2020-12 JSON Schemas (rules, evidence, security audit)
+├── schemas/                        # 15 Draft 2020-12 JSON Schemas (rules, evidence, security audit)
 ├── projects/                       # 8 project-type governance profiles, rule bindings & gates
 ├── languages/                      # 9 language profiles, tool resolvers & language-specific rules
 ├── agents/                         # 9 specialist agent roles (_roles.yaml, prompts & role specs)
@@ -163,6 +173,8 @@ GENCODE-GOV/
 ├── reports/templates/              # Engineering quality report templates (Markdown, JSON, HTML)
 ├── src/gencode_gov/                # Core Python implementation (`gencode_gov` package)
 │   ├── cli.py                      # CLI router for `gencode-gov`
+│   ├── cli_extensions.py            # Extended CLI subcommands (validate, audit, report)
+│   ├── validation.py                # Schema, rule & repository link validation engine
 │   ├── config.py                   # Path-traversal-safe manifest loader & root discovery
 │   ├── core/                       # Protocol status/domain constants, error hierarchy & JSON logging
 │   ├── governance/                 # Charter loader, policy loader & enforcement evaluators
@@ -176,7 +188,7 @@ GENCODE-GOV/
 │   ├── security_audit/             # 6-phase security audit subsystem & multi-agent DAG orchestrator
 │   ├── integrations/               # Packaged model HTTP adapters, platform & TSAR SARIF verifiers
 │   ├── orchestrator/               # Stage lifecycle & state transitions
-│   ├── reporting/                  # Commit-bound JSON, Markdown & HTML report generators
+│   ├── reporting/                  # Commit-bound JSON, Markdown, HTML & SARIF report generators
 │   └── resources/                  # Packaged agent_pack & project_templates for wheel installs
 ├── scripts/                        # Validation (`validate_all.py`), bootstrap, maintenance & release
 ├── tools/                          # Artifact signing (`sign-artifacts.py`), scanners & validators
@@ -196,7 +208,7 @@ Inspect ──▶ Plan ──▶ Design ──▶ Implement ──▶ Verify ─
 
 GENCODE-GOV organizes normative `SE-*` rules across **16 engineering domains**:
 `requirements` (`SE-REQ`), `architecture` (`SE-ARC`), `code-quality` (`SE-CQ`), `software-security` (`SE-SEC`), `testing` (`SE-TST`), `performance` (`SE-PRF`), `reliability` (`SE-REL`), `database` (`SE-DB`), `api-integration` (`SE-API`), `devops` (`SE-DEV`), `observability` (`SE-OBS`), `privacy-compliance` (`SE-PRI`), `scalability` (`SE-SCL`), `infrastructure` (`SE-INF`), `maintenance` (`SE-MNT`), and `release` (`SE-REL`).
-
+ (`reliability` and `release` intentionally share the `SE-REL` prefix in `src/gencode_gov/core/constants.py` and are disambiguated by `metadata.domain`.) The active catalog comprises **47 `SE-*` rules** (`44` universal/domain rules in `rules/` + `3` Python-specific rules in `languages/python/rules/`).
 Rules declare one of four enforcement tiers (`advisory`, `required`, `blocking`, `critical`) and resolve to five deterministic outcomes:
 
 | Outcome | Meaning | Gate Impact |
@@ -207,8 +219,20 @@ Rules declare one of four enforcement tiers (`advisory`, `required`, `blocking`,
 | `NOT_APPLICABLE` | Rule is outside the explicit project profile scope or no applicable units exist | Excluded from denominator without false `PASS` |
 | `ACCEPTED_RISK` | Time-bounded, owner-approved, non-critical exception in `system/policies/exceptions/registry.yaml` | Audited explicitly; forbidden for critical security |
 
-## 8. Security Audit Subsystem & Genuine Multi-Agent Orchestration
+## 8. Agent Compatibility & Six-Tier Evidence Maturity
 
+GENCODE-GOV tracks AI coding agent readiness across **six progressive evidence-maturity tiers** in `manifest/compatibility.yaml` (full specification in [COMPATIBILITY.md](COMPATIBILITY.md)):
+
+| Tier | Maturity Level | Meaning |
+| :--- | :--- | :--- |
+| **1** | `declared` | Target agent or adapter is declared in `manifest/compatibility.yaml`. |
+| **2** | `installed` | Governance files (`AGENTS.md`, `SKILL.md` packs, or adapter configs) are installed in the repository. |
+| **3** | `discoverable` | The target agent platform can discover the installed governance instructions and skills. |
+| **4** | `activated` | The agent actively loads and references GENCODE-GOV rules during an engineering session. |
+| **5** | `configured` | Repository-specific gates, policies, and `.gencode-gov/` profiles are configured. |
+| **6** | `verified` | Commit-pinned `.gencode-gov/evidence/` and out-of-band `gencode-gov verify` checks pass in CI. |
+
+## 9. Security Audit Subsystem & Genuine Multi-Agent Orchestration
 `src/gencode_gov/security_audit/` provides an evidence-driven, target-neutral source security auditing engine across a **19-class attack taxonomy** (`ai-llm-security`, `memory-binary-safety`, `web-protocol-security`, `authn-authz-boundaries`, `api-security`, `client-side-security`, `supply-chain-release`, `cloud-deployment-security`, `protocols-rpc-messaging`, `resource-exhaustion-availability`, `data-tenant-isolation`, `data-lifecycle-privacy`, `desktop-application-security`, `mobile-application-security`, `local-ipc-trust`, `cryptographic-implementation`, `secrets-credential-handling`, `injection-input-handling`, and `configuration-infrastructure`).
 
 ### Six-Phase Defensive Audit Workflow
@@ -233,13 +257,33 @@ When invoked with `--execution-mode multi_agent_independent_sessions`:
 | `single_process_deterministic` (Default) | Deterministic in-process role separation | Records explicit single-process limitation in `security-audit-report.json`; never claims external multi-agent sessions |
 | `multi_agent_independent_sessions` | Parallel OS child processes (`python-isolated-worker`, `command`, `claude-cli`, `codex-cli`, `gemini-cli`) | Requires `>= 2` completed external OS sessions (`pid != os.getpid()`) and distinct discovery/verifier `session_id`s; fails closed (`BLOCKED`, exit `1`) if unavailable |
 
-## 9. Evidence, Supply-Chain Assurance & Reporting
+## 10. Evidence, Supply-Chain Assurance & Reporting
 
 - **Tamper-Evident Evidence Store (`.gencode-gov/evidence/`)**: Records `evidence_id` (`EVID-GENCODE-GOV-...`), `source` (`gencode-gov`, `tsar`, or `external-tool`), `source_version`, 40-char `commit_sha`, UTC timestamp, status, rule IDs, and SHA-256 artifact digests.
 - **Cryptographic Supply-Chain Re-Verification (`src/gencode_gov/evidence/supply_chain.py`)**: `SyftRunner` binds CycloneDX (`1.4`-`1.7`) SBOMs to `commit_sha` via `gencode-gov:commit-sha`, and `SupplyChainAttestationRunner` re-verifies SLSA provenance (`slsa-verifier`) and keyless Sigstore bundles (`cosign`) pinned to `https://github.com/mohamedelghazali/GENCODE-GOV` before accepting `PASS` release evidence.
-- **Multi-Format Engineering Reports**: `gencode-gov report` aggregates integrity-checked evidence for a single commit into `report.json` (`schemas/report.schema.json`) or `report.md`, folding unassessed sections to `BLOCKED` (`PENDING_EVIDENCE`).
+- **Multi-Format Engineering Reports**: `gencode-gov report` aggregates integrity-checked evidence for a single commit into `report.json` (`schemas/report.schema.json`), `report.md`, HTML, and SARIF outputs, folding unassessed sections to `BLOCKED` (`PENDING_EVIDENCE`).
 
-## 11. Verified CLI Usage Examples
+## 11. Enterprise Onboarding & CI Integration
+Adopt GENCODE-GOV across engineering teams and CI pipelines in six deterministic steps (see [`ONBOARDING.md`](ONBOARDING.md) and [`INSTALL.md`](INSTALL.md)):
+ 
+1. **Install & Verify Tooling**: Install the CLI (`pip install -e .`) and run `gencode-gov doctor` and `gencode-gov validate`.
+2. **Initialize Project Governance**: Generate `.gencode-gov/project.yaml` with `gencode-gov project init` and set your risk level.
+3. **Stage Agent Integrations**: Run `gencode-gov install --scope project` (or `npx skills add`) to configure agent adapters and hooks.
+4. **Enforce Local Pre-Commit Gates**: Wire `gencode-gov verify` into developer pre-commit hooks for fast domain checks.
+5. **Gate CI Pull Requests**: Add `gencode-gov audit` and `gencode-gov report` to CI pipelines for JSON, Markdown, HTML, and SARIF outputs.
+6. **Verify Supply-Chain Attestations**: Bind CycloneDX SBOMs, SLSA provenance, and keyless Sigstore bundles before release.
+## 12. Ecosystem Positioning & Comparison 
+See [`docs/positioning/COMPETITIVE_COMPARISON.md`](docs/positioning/COMPETITIVE_COMPARISON.md) for a detailed objective positioning analysis across adjacent tools and standards:
+| Tool / Standard | Primary Focus | AI Agent Integration | Evidence & Attestation | Enforcement Scope |
+| :--- | :--- | :--- | :--- | :--- |
+| **GENCODE-GOV** | End-to-end AI code governance | Native (6-tier maturity, adapters, skills) | Commit-bound JSON/MD/HTML/SARIF + SBOM/SLSA | 47 SE-* rules + 19-class security audit |
+| [AGENTS.md](https://agents.md/) & [SKILL.md](https://agentskills.io/specification) | Agent instructions & skill packaging | Native instruction & skill specs | None (declarative guidance only) | Prompt/skill guidance; no runtime gate |
+| [Semgrep CE](https://docs.semgrep.dev/getting-started/quickstart-ce) | Pattern-based SAST scanning | None native | SARIF/JSON findings | Static AST/pattern rules per language |
+| [OPA](https://openpolicyagent.org/docs) / Conftest | General-purpose policy-as-code | None native | Policy evaluation output | Rego rules over structured JSON/YAML |
+| [OpenSSF Scorecard](https://scorecard.dev/) & [SLSA](https://slsa.dev/spec/v1.0/verifying-artifacts) | Repo posture & supply-chain provenance | None native | Scorecard checks & SLSA provenance | Repo hygiene & build attestation |
+| [pre-commit](https://pre-commit.com/) | Local Git hook orchestration | None native | Local pass/fail hook output | Pre-commit / pre-push file hooks |
+
+## 13. Verified CLI Usage Examples
 
 All commands below match the live CLI parser in `src/gencode_gov/cli.py`:
 
@@ -286,7 +330,7 @@ gencode-gov audit compare --prior-dir /tmp/sec-det --current-dir /tmp/sec-multi 
 gencode-gov audit reassess examples/minimal-project --prior-dir /tmp/sec-multi --output-dir /tmp/sec-reassess --record-evidence
 ```
 
-## 12. Configuration, Compatibility & Testing
+## 14. Configuration, Compatibility, Testing & Documentation Index
 
 - **Configuration**: Declare project profile and required gates in `.gencode-gov/project.yaml`, engine settings in `.gencode-gov/config.yaml`, and optional root override via `GENCODE_GOV_ROOT`.
 - **Compatibility & Honest Boundaries**: Missing external binaries (`tsar`, `claude-cli`, `codex-cli`, `gemini-cli`) or unavailable OS network-namespace sandboxes (`bwrap` or `unshare -r --net`) fail closed to `BLOCKED` without fabricating output (see [`COMPATIBILITY.md`](COMPATIBILITY.md)).
@@ -300,11 +344,11 @@ pytest -ra --cov=src/gencode_gov --cov-report=term-missing --cov-fail-under=100
 python scripts/validation/validate_all.py
 ```
 
-## 13. Documentation Index & License
+### Documentation Index & License
 
 - **Governance & Agent Contracts**: [`AGENTS.md`](AGENTS.md) · [`SECURITY_AGENTS.md`](SECURITY_AGENTS.md) · [`GOVERNANCE.md`](GOVERNANCE.md) · [`COMPATIBILITY.md`](COMPATIBILITY.md) · [`system/charter/ENGINEERING_CHARTER.md`](system/charter/ENGINEERING_CHARTER.md)
 - **Installation & Operations**: [`INSTALL.md`](INSTALL.md) · [`ONBOARDING.md`](ONBOARDING.md) · [`VERIFY_INSTALLATION.md`](VERIFY_INSTALLATION.md) · [`docs/operations/RUNBOOK.md`](docs/operations/RUNBOOK.md) · [`docs/agent-adoption/ADOPTION_GUIDE.md`](docs/agent-adoption/ADOPTION_GUIDE.md)
-- **Architecture, Threat Model & Security Audit**: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/architecture/SYSTEM_OVERVIEW.md`](docs/architecture/SYSTEM_OVERVIEW.md) · [`docs/threat-model/GENCODE_GOV_THREAT_MODEL.md`](docs/threat-model/GENCODE_GOV_THREAT_MODEL.md) · [`docs/SECURITY_AUDIT_SUBSYSTEM.md`](docs/SECURITY_AUDIT_SUBSYSTEM.md) · [`docs/EVIDENCE_INTEGRITY.md`](docs/EVIDENCE_INTEGRITY.md) · [`docs/SUPPLY_CHAIN.md`](docs/SUPPLY_CHAIN.md) · [`SECURITY.md`](SECURITY.md)
+- **Architecture, Threat Model & Security Audit**: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/architecture/SYSTEM_OVERVIEW.md`](docs/architecture/SYSTEM_OVERVIEW.md) · [`docs/threat-model/GENCODE_GOV_THREAT_MODEL.md`](docs/threat-model/GENCODE_GOV_THREAT_MODEL.md) · [`docs/SECURITY_AUDIT_SUBSYSTEM.md`](docs/SECURITY_AUDIT_SUBSYSTEM.md) · [`docs/EVIDENCE_INTEGRITY.md`](docs/EVIDENCE_INTEGRITY.md) · [`docs/SUPPLY_CHAIN.md`](docs/SUPPLY_CHAIN.md) · [`SECURITY.md`](SECURITY.md) · [`docs/VULNERABILITY_RESPONSE.md`](docs/VULNERABILITY_RESPONSE.md) · [`docs/positioning/COMPETITIVE_COMPARISON.md`](docs/positioning/COMPETITIVE_COMPARISON.md)
 - **Rule Authoring & Contributing**: [`docs/rule-authoring/HOW_TO_WRITE_A_RULE.md`](docs/rule-authoring/HOW_TO_WRITE_A_RULE.md) · [`docs/VERSIONING.md`](docs/VERSIONING.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
 
 Released under the [MIT License](LICENSE).
