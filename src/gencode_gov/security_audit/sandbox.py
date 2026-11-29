@@ -4,15 +4,18 @@ from __future__ import annotations
 
 import contextlib
 import hashlib
+import importlib
 import os
 import re
-import resource
 import shutil
 import stat
 import subprocess
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
+
+resource: Any = importlib.import_module("resource") if os.name == "posix" else None
 
 AGENT_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 WINDOWS_RESERVED_NAMES = frozenset(
@@ -93,7 +96,7 @@ def probe_sandbox_capabilities(
     is_posix = os.name == "posix"
     has_nofollow = hasattr(os, "O_NOFOLLOW")
     has_dir_fd = os.open in os.supports_dir_fd
-    has_rlimits = hasattr(resource, "setrlimit")
+    has_rlimits = resource is not None and hasattr(resource, "setrlimit")
     bwrap = which_fn("bwrap")
     if bwrap is not None and run_probe:
         try:
@@ -292,6 +295,17 @@ class SandboxExecutor:
                 blocker_reason=(
                     "OS network-isolated sandbox unavailable; refusing to execute target code"
                 ),
+            )
+
+        if not self.capabilities.has_rlimits or resource is None:
+            return SandboxResult(
+                status="BLOCKED",
+                backend="unavailable",
+                returncode=None,
+                stdout="",
+                stderr="",
+                scratch_dir=scratch_dir,
+                blocker_reason="POSIX resource-limit isolation unavailable on this platform",
             )
 
         clean_env = self.build_allowlisted_env(scratch_dir, extra_env)

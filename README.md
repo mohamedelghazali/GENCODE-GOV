@@ -148,7 +148,7 @@ GENCODE-GOV/
 ├── requirements-dev.lock           # SHA-256 hash-pinned dev, test & build dependency lockfile
 ├── Makefile                        # Local development, verification & release-check targets
 ├── .gencode-gov/                   # Self-governance declaration (project.yaml, config.yaml)
-├── .github/workflows/              # 21 CI, security, multi-OS install, SLSA & self-test workflows
+├── .github/workflows/              # 20 CI, security, multi-OS install, SLSA & self-test workflows
 ├── assets/branding/                # Official project logo, architecture diagram & OS icons
 ├── manifest/                       # Authoritative system, product, language & integration index
 ├── system/                         # Engineering charter, enforcement model, policies & risk criteria
@@ -350,5 +350,5 @@ python scripts/validation/validate_all.py
 - **Installation & Operations**: [`INSTALL.md`](INSTALL.md) · [`ONBOARDING.md`](ONBOARDING.md) · [`VERIFY_INSTALLATION.md`](VERIFY_INSTALLATION.md) · [`docs/operations/RUNBOOK.md`](docs/operations/RUNBOOK.md) · [`docs/agent-adoption/ADOPTION_GUIDE.md`](docs/agent-adoption/ADOPTION_GUIDE.md)
 - **Architecture, Threat Model & Security Audit**: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/architecture/SYSTEM_OVERVIEW.md`](docs/architecture/SYSTEM_OVERVIEW.md) · [`docs/threat-model/GENCODE_GOV_THREAT_MODEL.md`](docs/threat-model/GENCODE_GOV_THREAT_MODEL.md) · [`docs/SECURITY_AUDIT_SUBSYSTEM.md`](docs/SECURITY_AUDIT_SUBSYSTEM.md) · [`docs/EVIDENCE_INTEGRITY.md`](docs/EVIDENCE_INTEGRITY.md) · [`docs/SUPPLY_CHAIN.md`](docs/SUPPLY_CHAIN.md) · [`SECURITY.md`](SECURITY.md) · [`docs/VULNERABILITY_RESPONSE.md`](docs/VULNERABILITY_RESPONSE.md) · [`docs/positioning/COMPETITIVE_COMPARISON.md`](docs/positioning/COMPETITIVE_COMPARISON.md)
 - **Rule Authoring & Contributing**: [`docs/rule-authoring/HOW_TO_WRITE_A_RULE.md`](docs/rule-authoring/HOW_TO_WRITE_A_RULE.md) · [`docs/VERSIONING.md`](docs/VERSIONING.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
-
+- **World-Class Readiness Assessment**: [`docs/governance/WORLD_CLASS_READINESS_ASSESSMENT.md`](docs/governance/WORLD_CLASS_READINESS_ASSESSMENT.md) — 10-dimension World-Class Readiness Assessment
 Released under the [MIT License](LICENSE).

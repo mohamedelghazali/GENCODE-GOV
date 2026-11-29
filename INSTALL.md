@@ -7,6 +7,9 @@ This guide documents deterministic, hash-verified installation and lockfile mana
 ## Clean Hash-Verified Installation
 
 1. Create and activate an isolated Python 3.11-3.13 virtual environment (`python -m venv .venv`).
+   - Linux / macOS (`bash` / `zsh`): `source .venv/bin/activate`
+   - Windows (`PowerShell`): `.\.venv\Scripts\Activate.ps1`
+   - Windows (`cmd.exe`): `.venv\Scripts\activate.bat`
 2. **Runtime installation** (`requirements.lock`):
    ```bash
    python scripts/dependencies/lock_dependencies.py install --target runtime
@@ -22,6 +25,7 @@ This guide documents deterministic, hash-verified installation and lockfile mana
    gencode-gov version
    gencode-gov doctor
    gencode-gov validate
+   gencode-gov audit runtimes --json
    pytest
    ```
 
