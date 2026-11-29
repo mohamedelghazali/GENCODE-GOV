@@ -232,3 +232,28 @@ def test_descriptor_pinned_artifact_promotion_rejects_symlinks_hardlinks_fifos_a
         "huge.bin",
         "second.txt",
     } == rejected_names
+
+
+def test_non_posix_host_without_resource_module_fails_closed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("gencode_gov.security_audit.sandbox.resource", None)
+    caps = probe_sandbox_capabilities(which_fn=lambda _: None, run_probe=False)
+    assert caps.has_rlimits is False
+    assert caps.can_enforce_full_sandbox is False
+
+    src_root = tmp_path / "win_src"
+    src_root.mkdir()
+    (src_root / "main.py").write_text("x = 1\n", encoding="utf-8")
+
+    executor = SandboxExecutor(tmp_path / "win_audit", capabilities=caps)
+    res = executor.run_bounded(
+        agent_id="hunter-win",
+        argv=[sys.executable, "-c", "print('nope')"],
+        source_root=src_root,
+        require_network_isolation=False,
+    )
+    assert res.status == "BLOCKED"
+    assert res.backend == "unavailable"
+    assert "POSIX resource-limit" in (res.blocker_reason or "")
+    
