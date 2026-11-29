@@ -256,4 +256,4 @@ def test_non_posix_host_without_resource_module_fails_closed(
     assert res.status == "BLOCKED"
     assert res.backend == "unavailable"
     assert "POSIX resource-limit" in (res.blocker_reason or "")
-    
+
