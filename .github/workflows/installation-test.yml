@@ -59,7 +59,7 @@ jobs:
           python -m pip install --no-deps dist/*.whl
           python -m pip check
           gencode-gov version
-          gencode-gov doctor
+          GENCODE_GOV_ROOT="$PWD" gencode-gov doctor
           gencode-gov audit runtimes --json
           project_dir="$(mktemp -d)"
           gencode-gov project init "$project_dir" --name "Wheel Smoke Test" --profile api-service
