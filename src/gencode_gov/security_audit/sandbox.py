@@ -305,12 +305,10 @@ class SandboxExecutor:
                 stdout="",
                 stderr="",
                 scratch_dir=scratch_dir,
-                blocker_reason=(
-                    "POSIX resource-limit isolation unavailable on this platform"
-                ),
+                blocker_reason="POSIX resource-limit isolation unavailable on this platform",
             )
 
-            clean_env = self.build_allowlisted_env(scratch_dir, extra_env)
+        clean_env = self.build_allowlisted_env(scratch_dir, extra_env)
         backend = self.capabilities.network_isolated_backend
         cmd: list[str]
         if self.capabilities.bwrap_path is not None:
