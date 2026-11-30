@@ -37,7 +37,7 @@ dev = [
     "pip-audit==2.10.1",
     "sigstore==4.5.1",
     "check-jsonschema==0.39.0",
-    "types-PyYAML==6.0.12.20261113",
+    "types-PyYAML==6.0.12.20261122",
     "cryptography==50.0.2",
     "setuptools==84.2.1",
     "tuf==7.0.1",
