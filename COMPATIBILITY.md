@@ -32,7 +32,7 @@ Reconciling [manifest/integrations.yaml](manifest/integrations.yaml) and [manife
 | External vendor CLIs (`claude-cli`, `codex-cli`, `gemini-cli`) | Capability probe on `PATH` | **`discoverable` / Fail-Closed (`BLOCKED`, exit `1`)** | Probed on `PATH`; not executed against proprietary cloud APIs in public CI |
 | Packaged model & platform scaffolds | [manifest/integrations.yaml](manifest/integrations.yaml): 8 model profiles (Tier 1: `claude`, `openai-o`, `gpt`, `gemini`, `kimi`; Tier 2: `deepseek-coder`, `code-llama`, `qwen-coder`) + `github-copilot` (capped at `max_verification_level: configured`) + `generic-agents` (`manual`) | **`declared` / `configured` scaffolds** | Zero provider-wide behavioral compliance is claimed |
 | Open `Agent Skills` & `AGENTS.md` | `skills/gencode-gov/` + 9 domain skills via `npx skills` (Node.js `>=22.20`) and [AGENTS.md](AGENTS.md) | **`installed` & Parity-Validated** | Staged and parity-checked against `src/gencode_gov/resources/agent_pack/` |
-| Delegated security gate & supply-chain verifiers | `TSAR >= 1.1.0`, `syft`, `slsa-verifier`, `cosign` | **`configured` / `verified` in E2E CI** | Resolves fail-closed to `BLOCKED` when external binaries are absent |
+| Delegated security gate & supply-chain verifiers | `TSAR >= 1.1.0`, `syft`, `slsa-verifier`, `cosign` | **`verified` (SBOM E2E) / `configured` (SLSA workflow; published release at SLSA Build L0)** | `syft` CycloneDX SBOM commit-binding verified per PR (`supply-chain-e2e.yml`); `slsa-release.yml` configures SLSA Build L3-capable provenance (`generator_generic_slsa3.yml@v2.1.0`), while published `v0.1.0` assets are source-only (`Build L0`) until a tagged draft release publishes `multiple.intoto.jsonl`; missing binaries resolve fail-closed to `BLOCKED` |
 
 ---
 
@@ -41,8 +41,8 @@ Reconciling [manifest/integrations.yaml](manifest/integrations.yaml) and [manife
 | Operating System | Python Support | CI Verification Scope | Sandbox & Fail-Closed Behavior |
 | --- | --- | --- | --- |
 | **Linux (`ubuntu-latest`)** | `3.11`–`3.13` | **Fully supported** across all 20 workflows | Full POSIX `O_NOFOLLOW`, `dir_fd`, `resource` rlimits, and Linux network-namespace isolation (`bwrap` / `unshare -r --net`); if namespace creation is denied, `SandboxExecutor` fails closed to `BLOCKED` |
-| **macOS** | `3.11`–`3.13` | Verified in `installation-test.yml` | Core CLI and Agent Skills supported; Linux network-namespace sandboxing resolves fail-closed to `BLOCKED` |
-| **Windows** | `3.11`-`3.13` | Verified in `installation-test.yml` (core CLI + audit runtimes) | Core CLI, Agent Skills, and deterministic single-process audit/runtime detection supported; POSIX rlimit and Linux network-namespace `SandboxExecutor` sessions fail closed to `BLOCKED` |
+| **macOS** | `3.11`–`3.13` | Verified in `installation-test.yml` (core CLI + all 11 `audit` subcommands) | Core CLI, Agent Skills, and deterministic `audit` subcommands supported with POSIX `O_NOFOLLOW`, `dir_fd`, and `resource` `rlimits` (`rlimit-only`) only — **no** Linux kernel namespace isolation; network-isolated `SandboxExecutor` checks and `--sandbox-mode required` fail closed to `BLOCKED` |
+| **Windows** | `3.11`–`3.13` | Verified in `installation-test.yml` (core CLI + all 11 `audit` subcommands) | Core CLI, Agent Skills, and deterministic `audit` subcommands supported without POSIX `rlimits` or Linux kernel isolation; **all** `SandboxExecutor` bounded process checks and `--sandbox-mode required` fail closed to `BLOCKED` |
 
 Multi-agent independent session mode (`--execution-mode multi_agent_independent_sessions`) requires at least two completed OS-isolated sessions (`pid != os.getpid()`) with distinct discovery and verification `session_id`s.
 
