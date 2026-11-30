@@ -21,13 +21,14 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python: ["3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
         with:
           python-version: ${{ matrix.python }}
 
-      - name: Install in fresh venv
+      - name: Install in fresh venv and verify all audit subcommands
         shell: bash
+        continue-on-error: false
         run: |
           python -m venv .venv-ci
           if [ "$RUNNER_OS" = "Windows" ]; then
@@ -39,15 +40,68 @@ jobs:
           gencode-gov version
           gencode-gov doctor
           gencode-gov validate
-          gencode-gov audit runtimes --json
-        continue-on-error: false
+          python - <<'PY'
+          import json
+          import subprocess
+          import sys
+          import tempfile
+          from pathlib import Path
+
+          def cli(*args: str, expect: int = 0) -> subprocess.CompletedProcess[str]:
+              res = subprocess.run(
+                  [sys.executable, "-m", "gencode_gov.cli", *args],
+                  capture_output=True,
+                  text=True,
+                  check=False,
+              )
+              if res.returncode != expect:
+                  raise SystemExit(f"cmd={args} rc={res.returncode} out={res.stdout} err={res.stderr}")
+              return res
+
+          with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+              base = Path(tmp)
+              proj = base / "sample"
+              proj.mkdir()
+              (proj / "mod.py").write_text("def add(a: int, b: int) -> int:\n    return a + b\n", encoding="utf-8")
+              subprocess.run(["git", "init"], cwd=proj, check=True, capture_output=True)
+              subprocess.run(["git", "config", "user.email", "ci@example.com"], cwd=proj, check=True)
+              subprocess.run(["git", "config", "user.name", "CI"], cwd=proj, check=True)
+              subprocess.run(["git", "add", "."], cwd=proj, check=True)
+              subprocess.run(["git", "commit", "-m", "init"], cwd=proj, check=True, capture_output=True)
+
+              plan_dir = base / "plan_out"
+              run_dir = base / "run_out"
+              reassess_dir = base / "reassess_out"
+
+              cli("audit", "runtimes", "--json")
+              cli("audit", "plan", str(proj), "--profile", "quick", "--output-dir", str(plan_dir), "--json")
+              run_res = cli(
+                  "audit", "run", str(proj), "--profile", "quick",
+                  "--execution-mode", "single_process_deterministic",
+                  "--output-dir", str(run_dir), "--json",
+              )
+              assert json.loads(run_res.stdout)["governance_gate_status"] == "PASS"
+              assert json.loads(cli("audit", "validate", "--audit-dir", str(run_dir), "--json").stdout)["valid"]
+              assert json.loads(cli("audit", "status", "--audit-dir", str(run_dir), "--json").stdout)["valid"]
+              assert json.loads(cli("audit", "coverage", "--audit-dir", str(run_dir), "--json").stdout)["valid"]
+              cli("audit", "verify-findings", str(proj), "--audit-dir", str(run_dir), "--json")
+              cli("audit", "report", "--audit-dir", str(run_dir), "--format", "all", "--json")
+              cli("audit", "compare", "--prior-dir", str(plan_dir), "--current-dir", str(run_dir), "--json")
+              cli("audit", "reassess", str(proj), "--prior-dir", str(run_dir), "--output-dir", str(reassess_dir), "--json")
+              cli("audit", "resume", "--audit-dir", str(run_dir), expect=1)
+
+              if sys.platform != "linux":
+                  blk = cli("audit", "run", str(proj), "--sandbox-mode", "required", "--output-dir", str(base / "blk"), expect=1)
+                  assert "[BLOCKED]" in blk.stderr, blk.stderr
+          print("All 11 audit subcommands + fail-closed isolation verified on", sys.platform)
+          PY
 
   wheel-install:
     name: Wheel install + smoke test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
         with: { python-version: "3.11" }
       - run: python -m pip install --require-hashes --no-deps -r requirements-dev.lock
       - run: python -m build --no-isolation
@@ -64,6 +118,15 @@ jobs:
           project_dir="$(mktemp -d)"
           gencode-gov project init "$project_dir" --name "Wheel Smoke Test" --profile api-service
           test -f "$project_dir/.gencode-gov/project.yaml"
+          git -C "$project_dir" init
+          git -C "$project_dir" config user.email "ci@example.com"
+          git -C "$project_dir" config user.name "CI"
+          printf 'def ok() -> int:\n    return 1\n' > "$project_dir/mod.py"
+          git -C "$project_dir" add .
+          git -C "$project_dir" commit -m "init"
+          audit_wheel_dir="$(mktemp -d)"
+          GENCODE_GOV_ROOT="$PWD" gencode-gov audit run "$project_dir" --profile quick --output-dir "$audit_wheel_dir" --json
+          GENCODE_GOV_ROOT="$PWD" gencode-gov audit validate --audit-dir "$audit_wheel_dir" --json
           for profile in desktop-application distributed-system enterprise mobile-application safety-critical universal web-application; do
             profile_dir="$(mktemp -d)"
             gencode-gov project init "$profile_dir" --profile "$profile"
@@ -76,8 +139,8 @@ jobs:
     name: Offline check (no network after install)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
         with: { python-version: "3.11" }
       - run: python scripts/dependencies/lock_dependencies.py install --target runtime
       - name: Verify core commands work without network
