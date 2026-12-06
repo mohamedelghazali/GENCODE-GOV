@@ -29,7 +29,7 @@ def test_load_manifest_returns_all_sections() -> None:
     assert isinstance(manifest, Manifest)
     assert manifest.name == "GENCODE-GOV"
     assert manifest.identifier == "gencode-gov"
-    assert manifest.version == "0.1.0"
+    assert manifest.version == "1.0.0"
 
 
 def test_manifest_has_three_products() -> None:
@@ -84,3 +84,55 @@ def test_load_manifest_missing_directory(tmp_path: Path) -> None:
 
 def test_get_manifest_is_cached() -> None:
     assert get_manifest() is get_manifest()
+
+
+def test_bundled_wheel_catalog_resolution_across_modules(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import argparse
+    import gencode_gov.cli as cli_mod
+    import gencode_gov.config as cfg_mod
+    import gencode_gov.security_audit.validators as val_mod
+    import gencode_gov.verification.runners.polyglot_quality_runner as poly_mod
+
+    monkeypatch.delenv("GENCODE_GOV_ROOT", raising=False)
+    fake_pkg = tmp_path / "site_packages" / "gencode_gov"
+    cat = fake_pkg / "resources" / "catalog"
+    (cat / "manifest").mkdir(parents=True)
+    (cat / "manifest" / "index.yaml").write_text("manifest_version: '1.0.0'\n", encoding="utf-8")
+    (cat / "schemas").mkdir()
+    (cat / "rules").mkdir()
+    (cat / "languages").mkdir()
+    (cat / "languages" / "registry.yaml").write_text("languages: []\n", encoding="utf-8")
+
+    monkeypatch.setattr(cfg_mod, "__file__", str(fake_pkg / "config.py"))
+    assert cfg_mod.find_repo_root() == cat.resolve()
+
+    monkeypatch.setattr(cli_mod, "__file__", str(fake_pkg / "cli.py"))
+    assert cli_mod._repo_root() == cat.resolve()
+
+    work_cwd = tmp_path / "outside_cwd"
+    work_cwd.mkdir()
+    monkeypatch.chdir(work_cwd)
+    called_targets: list[Path] = []
+    monkeypatch.setattr(
+        "gencode_gov.validation.run_cli_validate",
+        lambda root, as_json=False: called_targets.append(root) or 0,
+    )
+    assert cli_mod.cmd_validate(argparse.Namespace(json=True, root=None)) == 0
+    assert called_targets == [cat.resolve()]
+
+    (cat / "manifest" / "index.yaml").unlink()
+    assert cli_mod._repo_root() == fake_pkg.resolve().parents[1]
+
+    monkeypatch.setattr(val_mod, "__file__", str(fake_pkg / "security_audit" / "validators.py"))
+    assert val_mod._schemas_dir() == (cat / "schemas").resolve()
+    (cat / "schemas").rmdir()
+    assert val_mod._schemas_dir() == (fake_pkg / "security_audit" / "schemas").resolve()
+
+    monkeypatch.setattr(
+        poly_mod,
+        "__file__",
+        str(fake_pkg / "verification" / "runners" / "polyglot_quality_runner.py"),
+    )
+    assert poly_mod._repo_for_profiles() == cat.resolve()
