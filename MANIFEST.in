@@ -1,0 +1,8 @@
+include VERSION LICENSE README.md AGENTS.md CHANGELOG.md _build_backend.py
+graft manifest
+graft rules
+graft schemas
+graft system
+graft languages
+graft projects
+global-exclude __pycache__ *.py[cod] .DS_Store
