@@ -1,7 +1,7 @@
 # Deterministic development, testing, tooling, and build closure for GENCODE-GOV (requirements-dev.lock).
 # Generated from pyproject.toml via pip-tools==7.7.0 (--generate-hashes).
 # Do not edit manually; regenerate via: make lock
-# gencode-gov-manifest-sha256: 93934bb20a59b458d1fe21ecce9113f774f83b4a28f11380b5672a9522a6de1f
+# gencode-gov-manifest-sha256: 96c54c1009dd937d14b123d5aa9a93a40afa967d67675fc4eeec26b2bf9b4208
 # gencode-gov-lock-body-sha256: 13c4bb9ed45eee30bea418bd1bd4277d60a5c2f6ac8db9d270c928bb20c51577
 
 annotated-types==0.8.0 \
