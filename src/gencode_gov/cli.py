@@ -25,7 +25,7 @@ def _repo_root() -> Path:
    if (checkout / "manifest" / "index.yaml").is_file():
        return checkout
    bundled = pkg_dir / "resources" / "catalog"
-   return bundled if (bundled / "manifest" / "index.yaml").is_file() else checkout 
+   return bundled if (bundled / "manifest" / "index.yaml").is_file() else checkout
 
 
 def _project_template_root() -> Path:
@@ -100,7 +100,7 @@ def cmd_validate(args: argparse.Namespace) -> int:
     repo = _repo_root()
     if not (repo / "scripts" / "validation" / "validate_all.py").is_file():
        cwd = Path.cwd().resolve()
-        return run_cli_validate(cwd if (cwd / "rules").is_dir() else repo, as_json=as_json)
+            return run_cli_validate(cwd if (cwd / "rules").is_dir() else repo, as_json=as_json)
     if str(repo) not in sys.path:
         sys.path.insert(0, str(repo))
     try:
