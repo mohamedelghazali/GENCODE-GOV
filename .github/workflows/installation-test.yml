@@ -104,19 +104,26 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
         with: { python-version: "3.11" }
       - run: python -m pip install --require-hashes --no-deps -r requirements-dev.lock
-      - run: python -m build --no-isolation
-      - name: Install from wheel
+      - run: SOURCE_DATE_EPOCH=1764979200 python -m build --no-isolation
+      - name: Install standalone wheel and sdist outside checkout
         run: |
-          python -m venv .venv-wheel
-          source .venv-wheel/bin/activate
-          python -m pip install --require-hashes --no-deps -r requirements.lock
-          python -m pip install --no-deps dist/*.whl
-          python -m pip check
-          gencode-gov version
-          GENCODE_GOV_ROOT="$PWD" gencode-gov doctor
-          gencode-gov audit runtimes --json
+          repo_dir="$PWD"
+          wheel_venv="$(mktemp -d)/venv-wheel"
+          python -m venv "$wheel_venv"
+          "$wheel_venv/bin/python" -m pip install --require-hashes --no-deps -r "$repo_dir/requirements.lock"
+          "$wheel_venv/bin/python" -m pip install --no-deps "$repo_dir"/dist/*.whl
+          "$wheel_venv/bin/python" -m pip check
+
+          outside_dir="$(mktemp -d)"
+          cd "$outside_dir"
+          unset GENCODE_GOV_ROOT
+          "$wheel_venv/bin/gencode-gov" version
+          "$wheel_venv/bin/gencode-gov" doctor
+          "$wheel_venv/bin/gencode-gov" validate --json
+          "$wheel_venv/bin/gencode-gov" audit runtimes --json
+
           project_dir="$(mktemp -d)"
-          gencode-gov project init "$project_dir" --name "Wheel Smoke Test" --profile api-service
+          "$wheel_venv/bin/gencode-gov" project init "$project_dir" --name "Wheel Smoke Test" --profile api-service
           test -f "$project_dir/.gencode-gov/project.yaml"
           git -C "$project_dir" init
           git -C "$project_dir" config user.email "ci@example.com"
@@ -124,17 +131,25 @@ jobs:
           printf 'def ok() -> int:\n    return 1\n' > "$project_dir/mod.py"
           git -C "$project_dir" add .
           git -C "$project_dir" commit -m "init"
+          "$wheel_venv/bin/gencode-gov" inspect "$project_dir" --json
           audit_wheel_dir="$(mktemp -d)"
-          GENCODE_GOV_ROOT="$PWD" gencode-gov audit run "$project_dir" --profile quick --output-dir "$audit_wheel_dir" --json
-          GENCODE_GOV_ROOT="$PWD" gencode-gov audit validate --audit-dir "$audit_wheel_dir" --json
+          "$wheel_venv/bin/gencode-gov" audit run "$project_dir" --profile quick --output-dir "$audit_wheel_dir" --json
+          "$wheel_venv/bin/gencode-gov" audit validate --audit-dir "$audit_wheel_dir" --json
           for profile in desktop-application distributed-system enterprise mobile-application safety-critical universal web-application; do
             profile_dir="$(mktemp -d)"
-            gencode-gov project init "$profile_dir" --profile "$profile"
+            "$wheel_venv/bin/gencode-gov" project init "$profile_dir" --profile "$profile"
             test -f "$profile_dir/.gencode-gov/project.yaml"
           done
-          gencode-gov install --scope project --project "$project_dir"
+          "$wheel_venv/bin/gencode-gov" install --scope project --project "$project_dir"
           test -f "$project_dir/.gencode-gov/agent-pack/manifest.json"
 
+          sdist_venv="$(mktemp -d)/venv-sdist"
+          python -m venv "$sdist_venv"
+          "$sdist_venv/bin/python" -m pip install --require-hashes --no-deps -r "$repo_dir/requirements-dev.lock"
+          "$sdist_venv/bin/python" -m pip install --no-build-isolation --no-deps "$repo_dir"/dist/*.tar.gz
+          "$sdist_venv/bin/gencode-gov" doctor
+          "$sdist_venv/bin/gencode-gov" validate --json
+          
   offline-check:
     name: Offline check (no network after install)
     runs-on: ubuntu-latest
