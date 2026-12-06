@@ -14,9 +14,9 @@ GENCODE-GOV is a governance control plane and must never become an unmonitored a
 Only the latest `main` release line and active release tags receive security fixes.
 
 | Version | Supported |
-| --- | --- |
-| `0.1.x` (`main`) | Yes |
-| `< 0.1.0` | No |
+| :--- | :--- |
+| `1.0.x` (`main`) | Yes |
+| `< 1.0.0` | No |
 
 ---
 
