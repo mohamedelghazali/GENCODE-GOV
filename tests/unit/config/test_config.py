@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 import pytest
@@ -89,7 +90,6 @@ def test_get_manifest_is_cached() -> None:
 def test_bundled_wheel_catalog_resolution_across_modules(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    import argparse
     import gencode_gov.cli as cli_mod
     import gencode_gov.config as cfg_mod
     import gencode_gov.security_audit.validators as val_mod
