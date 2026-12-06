@@ -17,10 +17,15 @@ from gencode_gov import __version__
 
 
 def _repo_root() -> Path:
-    import os as _os
-
-    _env = _os.environ.get("GENCODE_GOV_ROOT")
-    return Path(_env).resolve() if _env else Path(__file__).resolve().parents[2]
+   _env = os.environ.get("GENCODE_GOV_ROOT")
+   if _env:
+       return Path(_env).resolve()
+   pkg_dir = Path(__file__).resolve().parent
+   checkout = pkg_dir.parents[1]
+   if (checkout / "manifest" / "index.yaml").is_file():
+       return checkout
+   bundled = pkg_dir / "resources" / "catalog"
+   return bundled if (bundled / "manifest" / "index.yaml").is_file() else checkout 
 
 
 def _project_template_root() -> Path:
@@ -94,7 +99,8 @@ def cmd_validate(args: argparse.Namespace) -> int:
         return run_cli_validate(Path(explicit_root).resolve(), as_json=as_json)
     repo = _repo_root()
     if not (repo / "scripts" / "validation" / "validate_all.py").is_file():
-        return run_cli_validate(Path.cwd().resolve(), as_json=as_json)
+       cwd = Path.cwd().resolve()
+        return run_cli_validate(cwd if (cwd / "rules").is_dir() else repo, as_json=as_json)
     if str(repo) not in sys.path:
         sys.path.insert(0, str(repo))
     try:
