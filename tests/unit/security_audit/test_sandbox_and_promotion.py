@@ -257,3 +257,67 @@ def test_non_posix_host_without_resource_module_fails_closed(
     assert res.backend == "unavailable"
     assert "POSIX resource-limit" in (res.blocker_reason or "")
 
+
+def test_platform_isolation_matrix_and_env_schemas_resolution(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import argparse
+
+    from gencode_gov.security_audit.cli_dispatch import dispatch_security_audit
+    from gencode_gov.security_audit.validators import _schemas_dir
+
+    custom_schemas = tmp_path / "custom_fw" / "schemas"
+    custom_schemas.mkdir(parents=True)
+    monkeypatch.setenv("GENCODE_GOV_ROOT", str(custom_schemas.parent))
+    assert _schemas_dir() == custom_schemas.resolve()
+
+    missing_root = tmp_path / "missing_fw"
+    missing_root.mkdir()
+    monkeypatch.setenv("GENCODE_GOV_ROOT", str(missing_root))
+    assert _schemas_dir().name == "schemas"
+    monkeypatch.delenv("GENCODE_GOV_ROOT", raising=False)
+
+    src_root = tmp_path / "proj"
+    src_root.mkdir()
+    (src_root / "app.py").write_text("value = 1\n", encoding="utf-8")
+
+    macos_caps = SandboxCapabilities(
+        posix=True,
+        has_o_nofollow=True,
+        has_dir_fd=True,
+        has_rlimits=True,
+        bwrap_path=None,
+        unshare_net_available=False,
+    )
+    win_caps = SandboxCapabilities(
+        posix=False,
+        has_o_nofollow=False,
+        has_dir_fd=False,
+        has_rlimits=False,
+        bwrap_path=None,
+        unshare_net_available=False,
+    )
+    assert not macos_caps.can_enforce_full_sandbox
+    assert not win_caps.can_enforce_full_sandbox
+
+    macos_res = SandboxExecutor(tmp_path / "mac", capabilities=macos_caps).run_bounded(
+        agent_id="mac", argv=[sys.executable, "-c", "pass"], source_root=src_root
+    )
+    win_res = SandboxExecutor(tmp_path / "win", capabilities=win_caps).run_bounded(
+        agent_id="win", argv=[sys.executable, "-c", "pass"], source_root=src_root
+    )
+    assert macos_res.status == "BLOCKED"
+    assert win_res.status == "BLOCKED"
+
+    req_args = argparse.Namespace(
+        json=True, project_flag=str(src_root), audit_target=None, sandbox_mode="required"
+    )
+    monkeypatch.setattr(
+        "gencode_gov.security_audit.cli_dispatch.probe_sandbox_capabilities", lambda: macos_caps
+    )
+    assert dispatch_security_audit("run", req_args, commit_resolver=lambda _p: "a" * 40) == 1
+    monkeypatch.setattr(
+        "gencode_gov.security_audit.cli_dispatch.probe_sandbox_capabilities", lambda: win_caps
+    )
+    assert dispatch_security_audit("run", req_args, commit_resolver=lambda _p: "a" * 40) == 1
+

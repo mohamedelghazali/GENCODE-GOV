@@ -36,6 +36,11 @@ class ArtifactValidationResult:
 
 
 def _schemas_dir() -> Path:
+    env_root = os.environ.get("GENCODE_GOV_ROOT")
+    if env_root:
+        env_schemas = Path(env_root).expanduser().resolve() / "schemas"
+        if env_schemas.is_dir():
+            return env_schemas
     repo_candidate = Path(__file__).resolve().parents[3] / "schemas"
     if repo_candidate.is_dir():
         return repo_candidate

@@ -213,13 +213,17 @@ jobs:
               --certificate-oidc-issuer https://token.actions.githubusercontent.com \
               "$artifact"
           done
-      - name: Verify SLSA provenance for the signed source SBOM
+      - name: Verify SLSA provenance for all release artifacts and SBOM
         run: |
           set -euo pipefail
-          slsa-verifier verify-artifact dist/source-sbom.cdx.json \
-            --provenance-path "$(find dist -maxdepth 1 -name '*.intoto.jsonl' -print -quit)" \
-            --source-uri github.com/mohamedelghazali/GENCODE-GOV \
-            --source-tag "$GITHUB_REF_NAME"
+          provenance_file="$(find dist -maxdepth 1 -name '*.intoto.jsonl' -print -quit)"
+          test -n "$provenance_file"
+          for artifact in dist/*.whl dist/*.tar.gz dist/source-sbom.cdx.json; do
+            slsa-verifier verify-artifact "$artifact" \
+              --provenance-path "$provenance_file" \
+              --source-uri github.com/mohamedelghazali/GENCODE-GOV \
+              --source-tag "$GITHUB_REF_NAME"
+          done
       - name: Configure the release artifact trust inputs
         run: |
           python - <<'PY'

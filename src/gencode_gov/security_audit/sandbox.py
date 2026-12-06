@@ -189,7 +189,7 @@ def _snapshot_tree_digests(root: Path) -> dict[str, str]:
     digests: dict[str, str] = {}
     for file_path in sorted(root.rglob("*")):
         if file_path.is_file() and not file_path.is_symlink():
-            rel = str(file_path.relative_to(root))
+            rel = file_path.relative_to(root).as_posix()
             if rel.startswith(".git/"):
                 continue
             digests[rel] = hashlib.sha256(file_path.read_bytes()).hexdigest()
