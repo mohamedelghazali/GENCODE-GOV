@@ -76,6 +76,14 @@ jobs:
           changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
           if not re.search(r"(?m)^##\s+\S+", changelog):
               raise SystemExit("CHANGELOG.md has no version heading")
+          from gencode_gov.verification.lockfile_verifier import BODY_SEAL_PREFIX, compute_lock_body_digest
+          for lock_name in ("requirements.lock", "requirements-dev.lock"):
+              raw_lock = Path(lock_name).read_text(encoding="utf-8")
+              actual_body = compute_lock_body_digest(raw_lock)
+              seal_lines = [ln for ln in raw_lock.splitlines() if ln.startswith(BODY_SEAL_PREFIX)]
+              declared_body = seal_lines[0].split(":", 1)[1].strip() if seal_lines else ""
+              if actual_body != declared_body:
+                  raise SystemExit(f"{lock_name} body seal {declared_body} != expected {actual_body}")
           print(f"Release metadata consistent: {project_version}")
           PY
       - name: Run full artifact-level release qualification gates
