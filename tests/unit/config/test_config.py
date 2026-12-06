@@ -110,6 +110,9 @@ def test_bundled_wheel_catalog_resolution_across_modules(
 
     monkeypatch.setattr(cli_mod, "__file__", str(fake_pkg / "cli.py"))
     assert cli_mod._repo_root() == cat.resolve()
+    monkeypatch.setenv("GENCODE_GOV_ROOT", str(cat))
+    assert cli_mod._repo_root() == cat.resolve()
+    monkeypatch.delenv("GENCODE_GOV_ROOT", raising=False)
 
     work_cwd = tmp_path / "outside_cwd"
     work_cwd.mkdir()
@@ -136,3 +139,5 @@ def test_bundled_wheel_catalog_resolution_across_modules(
         str(fake_pkg / "verification" / "runners" / "polyglot_quality_runner.py"),
     )
     assert poly_mod._repo_for_profiles() == cat.resolve()
+    (cat / "languages" / "registry.yaml").unlink()
+    assert poly_mod._repo_for_profiles() is None
