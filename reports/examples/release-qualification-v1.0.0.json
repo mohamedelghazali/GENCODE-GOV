@@ -1,0 +1,93 @@
+{
+  "schema": "gencode-gov.release-qualification/v1",
+  "version": "1.0.0",
+  "baseline_main_sha": "a875e8cbd2457c5be37770f687144f56b13f0294",
+  "source_date_epoch": "1764979200",
+  "qualification_verdict": "QUALIFIED_PRE_PUBLICATION",
+  "counts": {
+    "PASS": 10,
+    "BLOCKED": 1,
+    "FAIL": 0
+  },
+  "test_suite": {
+    "unit_and_property_tests_passed": 1478,
+    "statement_coverage_percent": 100.0,
+    "statements_total": 10053,
+    "statements_missed": 0,
+    "os_matrix": ["ubuntu-latest", "macos-latest", "windows-latest"],
+    "python_versions": ["3.11", "3.12", "3.13"]
+  },
+  "sha256sums": [
+    "d8829af0611046a4561f6d4d1960172b21bf41e3342d684104f4251c604cc82d  gencode_gov-1.0.0-py3-none-any.whl",
+    "8317bd9fed8b256c844a59925e4cc26913d02c7aedf4eae6caf2cf391f6de632  gencode_gov-1.0.0.tar.gz",
+    "830da6106c69e9891d566e35d8feaadcbcbdf69e42d71b346e7dd46d5973e7c8  gencode_gov-1.0.0-sbom.cdx.json"
+  ],
+  "gates": [
+    {
+      "gate_id": "REL-GATE-01",
+      "category": "governance_and_traceability",
+      "status": "PASS",
+      "summary": "Canonical version 1.0.0 and production/stable lifecycle verified across VERSION, pyproject.toml, __init__.py, manifest/system.yaml, .gencode-gov/config.yaml, and .gencode-gov/project.yaml"
+    },
+    {
+      "gate_id": "REL-GATE-02",
+      "category": "reproducibility_and_artifact_integrity",
+      "status": "PASS",
+      "summary": "Bit-for-bit SHA-256 reproducibility verified across dual clean repo builds and unpacked sdist->wheel rebuild (SOURCE_DATE_EPOCH=1764979200)"
+    },
+    {
+      "gate_id": "REL-GATE-03",
+      "category": "installation_and_packaging",
+      "status": "PASS",
+      "summary": "Verified PEP 427 RECORD SHA-256 digests and bundled catalog (47 rules, 15 Draft 2020-12 schemas, 7 manifest files, 9 language profiles, 8 project profiles) + traversal-safe sdist"
+    },
+    {
+      "gate_id": "REL-GATE-04",
+      "category": "installation_and_packaging",
+      "status": "PASS",
+      "summary": "Standalone wheel verified outside source checkout (GENCODE_GOV_ROOT unset; 47 rules validated, fail-closed assess, SARIF export, and deterministic security audit OK)"
+    },
+    {
+      "gate_id": "REL-GATE-05",
+      "category": "installation_and_packaging",
+      "status": "PASS",
+      "summary": "Standalone sdist verified outside source checkout (GENCODE_GOV_ROOT unset; 47 rules validated, fail-closed assess, SARIF export, and deterministic security audit OK)"
+    },
+    {
+      "gate_id": "REL-GATE-06",
+      "category": "functional_correctness",
+      "status": "PASS",
+      "summary": "Cryptographic lockfile zero-drift verification, 1,478 tests at 100.00% coverage (10,053/10,053 statements), strict mypy, Ruff, and schema/rule/skill parity passed"
+    },
+    {
+      "gate_id": "REL-GATE-07",
+      "category": "security_and_fail_closed",
+      "status": "PASS",
+      "summary": "Verified 20 workflows enforce least-privilege permissions and zero '|| true' masks; Bandit, Semgrep, Trivy, Gitleaks, zizmor, and real TSAR E2E scan passed"
+    },
+    {
+      "gate_id": "REL-GATE-08",
+      "category": "documentation_and_onboarding",
+      "status": "PASS",
+      "summary": "Verified all 10 canonical release, onboarding, compatibility, versioning, and RFC 9116 security documents"
+    },
+    {
+      "gate_id": "REL-GATE-09",
+      "category": "reproducibility_and_artifact_integrity",
+      "status": "PASS",
+      "summary": "Generated CycloneDX SBOM (gencode_gov-1.0.0-sbom.cdx.json) via Syft v1.56.0 and verified commit-bound supply-chain E2E evidence"
+    },
+    {
+      "gate_id": "REL-GATE-10",
+      "category": "reproducibility_and_artifact_integrity",
+      "status": "PASS",
+      "summary": "Generated and round-trip verified SHA256SUMS across wheel, sdist, and CycloneDX SBOM artifacts"
+    },
+    {
+      "gate_id": "REL-GATE-11",
+      "category": "governance_and_traceability",
+      "status": "BLOCKED",
+      "summary": "Public v1.0.0 tag, GitHub Release SLSA provenance (multiple.intoto.jsonl), Sigstore bundles, and PyPI upload are intentionally withheld pending explicit maintainer publication authorization; currently published release assets remain SLSA Build L0"
+    }
+  ]
+}

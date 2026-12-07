@@ -28,10 +28,11 @@ _PRIMARY_LINTERS: dict[str, list[str]] = {
 
 
 def _repo_for_profiles() -> Path | None:
-    repo_candidate = Path(__file__).resolve().parents[4]
-    if (repo_candidate / "languages" / "registry.yaml").is_file():
-        return repo_candidate
-    return None  # pragma: no cover
+    pkg_dir = Path(__file__).resolve().parents[2]
+    for candidate in (pkg_dir.parents[1], pkg_dir / "resources" / "catalog"):
+        if (candidate / "languages" / "registry.yaml").is_file():
+            return candidate
+    return None
 
 
 class PolyglotQualityRunner(Runner):

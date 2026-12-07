@@ -1,7 +1,7 @@
 # GENCODE-GOV runtime configuration for governing itself.
 
 engine:
-  version_pin: "0.1.0"
+  version_pin: "1.0.0"
   strict_mode: true
   fail_closed: true
   log_level: "info"

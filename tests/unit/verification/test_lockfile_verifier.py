@@ -279,6 +279,7 @@ def test_lock_dependencies_compiler_and_drift_cli(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[3]))
     ld: Any = importlib.import_module("scripts.dependencies.lock_dependencies")
 
     (tmp_path / "pyproject.toml").write_text(

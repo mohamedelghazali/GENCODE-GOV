@@ -101,7 +101,7 @@ jobs:
           python-version: "${{ matrix.python }}"
       - run: python scripts/dependencies/lock_dependencies.py install --target runtime
       - run: gencode-gov version
-      - run: gencode-gov doctor || true
+      - run: gencode-gov doctor
 
   aggregate:
     name: CI gate

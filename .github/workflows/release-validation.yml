@@ -14,15 +14,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: requirements-dev.lock
-      - run: |
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.26.8"
+      - name: Install pinned Syft and dev dependencies
+        run: |
+          go install github.com/anchore/syft/cmd/syft@v1.56.0
+          echo "$HOME/go/bin" >> "$GITHUB_PATH"
           python -m pip install --require-hashes --no-deps -r requirements-dev.lock
           python -m pip install --no-build-isolation --no-deps -e .
-      - name: Validate package metadata and version
+      - name: Validate stable release metadata and tag consistency
         env:
           GITHUB_REF: ${{ github.ref }}
         run: |
@@ -49,17 +56,17 @@ jobs:
           system = manifest.get("system", {}) if isinstance(manifest, dict) else {}
           if normalize(str(system.get("version", ""))) != normalize(project_version):
               raise SystemExit("manifest/system.yaml version does not match pyproject.toml")
-          if system.get("status") != "beta":
-              raise SystemExit("manifest/system.yaml status must be beta for a pre-1.0 package release")
+          if system.get("status") != "stable":
+              raise SystemExit("manifest/system.yaml status must be stable for a 1.x+ package release")
 
           classifiers = pyproject["project"].get("classifiers", [])
-          if "Development Status :: 4 - Beta" not in classifiers:
-              raise SystemExit("pyproject.toml must declare the pre-1.0 Beta development status")
+          if "Development Status :: 5 - Production/Stable" not in classifiers:
+              raise SystemExit("pyproject.toml must declare Development Status :: 5 - Production/Stable")
 
           project_config = yaml.safe_load(Path(".gencode-gov/project.yaml").read_text(encoding="utf-8"))
           lifecycle = project_config.get("lifecycle", {}) if isinstance(project_config, dict) else {}
-          if lifecycle.get("current_stage") != "development" or lifecycle.get("release_channel") != "pre-release":
-              raise SystemExit(".gencode-gov/project.yaml must declare the 0.x development/pre-release channel")
+          if lifecycle.get("current_stage") != "production" or lifecycle.get("release_channel") != "stable":
+              raise SystemExit(".gencode-gov/project.yaml must declare the production/stable channel")
 
           tag = os.environ.get("GITHUB_REF", "")
           if tag.startswith("refs/tags/v"):
@@ -69,7 +76,33 @@ jobs:
           changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
           if not re.search(r"(?m)^##\s+\S+", changelog):
               raise SystemExit("CHANGELOG.md has no version heading")
+          from gencode_gov.verification.lockfile_verifier import BODY_SEAL_PREFIX, compute_lock_body_digest
+          for lock_name in ("requirements.lock", "requirements-dev.lock"):
+              raw_lock = Path(lock_name).read_text(encoding="utf-8")
+              actual_body = compute_lock_body_digest(raw_lock)
+              seal_lines = [ln for ln in raw_lock.splitlines() if ln.startswith(BODY_SEAL_PREFIX)]
+              declared_body = seal_lines[0].split(":", 1)[1].strip() if seal_lines else ""
+              if actual_body != declared_body:
+                  raise SystemExit(f"{lock_name} body seal {declared_body} != expected {actual_body}")
           print(f"Release metadata consistent: {project_version}")
           PY
+      - name: Run full artifact-level release qualification gates
+        env:
+          SOURCE_DATE_EPOCH: "1764979200"
+        run: |
+          python scripts/release/qualify_release.py \
+            --dist-dir dist \
+            --json-out dist/release-qualification-v1.0.0.json \
+            --md-out dist/RELEASE_QUALIFICATION_v1.0.0.md
+          cat dist/SHA256SUMS
+          cat dist/RELEASE_QUALIFICATION_v1.0.0.md
       - run: python scripts/validation/validate_all.py
       - run: python -m pytest -q
+      - name: Upload qualified v1.0.0 release candidate bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-candidate-v1.0.0
+          path: dist/
+          retention-days: 30
+          if-no-files-found: error
+          

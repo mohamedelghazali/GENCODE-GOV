@@ -47,10 +47,10 @@ Before `1.0.0`, GENCODE-GOV uses **development-stage pre-release versions**:
 0.1.0-dev.1
 0.1.0-dev.2
 0.1.0-rc.1
-0.1.0     ← current official release
+1.0.0     ← current official stable release
 ```
 
-Breaking changes are allowed at any pre-1.0 version. A published `0.1.0` is an official package release, but it does not declare the public API stable. The project remains in the 0.x development stage; `1.0.0` is the first stable API release.
+Breaking changes are allowed at any pre-1.0 version. A published `0.1.0` is an official package release, but it does not declare the public API stable. The project is now in the `1.0.0` (`1.x` stable stage) release stage; `1.0.0` is the first stable API release (historically, `0.x` was the pre-1.0 development stage).
 
 ---
 
@@ -58,9 +58,9 @@ Breaking changes are allowed at any pre-1.0 version. A published `0.1.0` is an o
 
 ### 3.1 Engine (`gencode-gov` package)
 
-- **File:** `VERSION` (plain text, canonical PEP 440 form, e.g., `0.1.0`)
-- **File:** `pyproject.toml` (`version = "0.1.0"`, PEP 440)
-- **File:** `src/gencode_gov/__init__.py` (`__version__ = "0.1.0"`)
+- **File:** `VERSION` (plain text, canonical PEP 440 form, e.g., `1.0.0`)
+- **File:** `pyproject.toml` (`version = "1.0.0"`, PEP 440)
+- **File:** `src/gencode_gov/__init__.py` (`__version__ = "1.0.0"`)
 - **Rule:** `VERSION`, `pyproject.toml`, and `__version__` use the same canonical PEP 440 value. The manifest keeps its SemVer-style display version. Enforced by release checks.
 
 ### 3.2 Manifest
@@ -258,4 +258,4 @@ All versions are also recorded in the SBOM of every release.
 
 ---
 
-**Release-stage policy:** `0.x` means pre-1.0 development, regardless of whether a particular package version has been published. Use the Beta development-status classifier and `pre-release` project channel until the explicit 1.0.0 stability milestone.\n\n**End of Document**
+**Release-stage policy:** GENCODE-GOV is currently in the `1.0.0` (`1.x` stable stage) active release stage (`Production/Stable`). Historically, `0.x` meant pre-1.0 development, regardless of whether a particular package version had been published, using the Beta development-status classifier and `pre-release` project channel until the explicit 1.0.0 stability milestone.\n\n**End of Document**

@@ -29,6 +29,22 @@ This guide documents deterministic, hash-verified installation and lockfile mana
    pytest
    ```
 
+## Standalone Wheel / Sdist Installation (Outside Repository Checkout)
+
+1. **Reproducible artifact build**:
+   ```bash
+   python -m pip install --require-hashes --no-deps -r requirements-dev.lock
+   SOURCE_DATE_EPOCH=1764979200 python -m build --no-isolation
+   ```
+2. **Standalone non-editable installation** in any clean virtualenv outside the source checkout (no `GENCODE_GOV_ROOT` required, because `gencode_gov/resources/catalog/` bundles `manifest/`, `rules/`, `schemas/`, `system/`, `languages/`, and `projects/`):
+   ```bash
+   python -m pip install --require-hashes --no-deps -r requirements.lock
+   python -m pip install --no-deps dist/gencode_gov-1.0.0-py3-none-any.whl
+   gencode-gov version
+   gencode-gov doctor
+   gencode-gov validate --json
+   ```
+   
 ## Deterministic Lockfile Maintenance & Auditing
 
 `pyproject.toml` is the single source of truth for declared dependencies. Committed root lockfiles (`requirements.lock` and `requirements-dev.lock`) are compiled via `pip-tools==7.7.0`:

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -64,7 +65,7 @@ def test_report_writes_json(
                 "source": "gencode-gov",
                 "source_version": "0.1.0.dev1",
                 "commit_sha": "a" * 40,
-                "executed_at": "2026-11-01T00:00:00Z",
+                "executed_at": datetime.now(UTC).isoformat(),
                 "status": "PASS",
                 "artifacts": [
                     {

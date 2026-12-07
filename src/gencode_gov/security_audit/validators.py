@@ -41,10 +41,12 @@ def _schemas_dir() -> Path:
         env_schemas = Path(env_root).expanduser().resolve() / "schemas"
         if env_schemas.is_dir():
             return env_schemas
-    repo_candidate = Path(__file__).resolve().parents[3] / "schemas"
+    pkg_dir = Path(__file__).resolve().parents[1]
+    repo_candidate = pkg_dir.parents[1] / "schemas"
     if repo_candidate.is_dir():
         return repo_candidate
-    return Path(__file__).resolve().parent / "schemas"
+    bundled = pkg_dir / "resources" / "catalog" / "schemas"
+    return bundled if bundled.is_dir() else Path(__file__).resolve().parent / "schemas"
 
 
 def is_safe_relative_path(value: str) -> bool:

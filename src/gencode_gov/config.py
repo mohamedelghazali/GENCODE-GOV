@@ -27,7 +27,7 @@ _MANIFEST_FILES = (
 
 
 def find_repo_root() -> Path:
-    """Locate the repository using GENCODE_GOV_ROOT or parents."""
+    """Locate the repository or bundled wheel catalog using GENCODE_GOV_ROOT or parents."""
     env = os.environ.get("GENCODE_GOV_ROOT")
     if env:
         candidate = Path(env).expanduser().resolve()
@@ -35,13 +35,17 @@ def find_repo_root() -> Path:
             return candidate
         raise ManifestError(f"GENCODE_GOV_ROOT missing manifest/index.yaml: {candidate}")
 
-    current = Path(__file__).resolve().parent
+    pkg_dir = Path(__file__).resolve().parent
+    current = pkg_dir
     for _ in range(12):
         if (current / "manifest" / "index.yaml").is_file():
             return current
         if current.parent == current:
             break
         current = current.parent
+    bundled = pkg_dir / "resources" / "catalog"
+    if (bundled / "manifest" / "index.yaml").is_file():
+        return bundled
     raise ManifestError(
         "Could not locate GENCODE-GOV repository root. Set GENCODE_GOV_ROOT or run from a checkout."
     )

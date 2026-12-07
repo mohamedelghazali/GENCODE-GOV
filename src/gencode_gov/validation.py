@@ -178,17 +178,18 @@ def validate_repository(repo_root: Path | None = None) -> ValidationSummary:
         for pack_skill_md in sorted((pack_dir / "skills").glob("*/SKILL.md")):
             errors.extend(_check_markdown_links(pack_dir, pack_skill_md))
 
-    # 5. Validate top-level & docs Markdown relative links
-    for top_md in ("README.md", "AGENTS.md", "SECURITY_AGENTS.md", "COMPATIBILITY.md"):
-        fp = root / top_md
-        if fp.is_file():
-            errors.extend(_check_markdown_links(root, fp))
-    for sub_dir in ("docs", "rules"):
-        sd = root / sub_dir
-        if sd.is_dir():
-            for md_fp in sorted(sd.rglob("*.md")):
-                if not md_fp.is_symlink():
-                    errors.extend(_check_markdown_links(root, md_fp))
+    # 5. Validate top-level & docs Markdown relative links (checkout mode)
+    if (root / "pyproject.toml").is_file():
+        for top_md in ("README.md", "AGENTS.md", "SECURITY_AGENTS.md", "COMPATIBILITY.md"):
+            fp = root / top_md
+            if fp.is_file():
+                errors.extend(_check_markdown_links(root, fp))
+        for sub_dir in ("docs", "rules"):
+            sd = root / sub_dir
+            if sd.is_dir():
+                for md_fp in sorted(sd.rglob("*.md")):
+                    if not md_fp.is_symlink():
+                        errors.extend(_check_markdown_links(root, md_fp))
 
     return ValidationSummary(
         ok=not errors,
