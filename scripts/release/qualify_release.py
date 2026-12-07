@@ -231,7 +231,15 @@ def _check_archive_integrity(wheel_path: Path, sdist_path: Path) -> GateResult:
                     data = zf.read(parts[0])
                     if parts[1] != _record_hash(data) or parts[2] != str(len(data)):
                         errs.append(f"RECORD mismatch: {parts[0]}")
-        rules = [n for n in names if n.startswith(f"{CAT_PREFIX}rules/") and n.endswith(".yaml")]
+        rules = [
+           n
+           for n in names
+           if (
+              n.startswith(f"{CAT_PREFIX}rules/")
+              or (n.startswith(f"{CAT_PREFIX}languages/") and "/rules/" in n)
+           )
+           and n.endswith(".yaml") 
+        ]
         schemas = [
             n for n in names if n.startswith(f"{CAT_PREFIX}schemas/") and n.endswith(".json")
         ]
@@ -321,7 +329,7 @@ def _check_standalone_install(
             _run_cmd(gcmd, cwd=proj, check=True)
         insp_p = cli("inspect", str(proj), "--json")
         ass_p = cli("assess", str(proj), "--json")
-        sar_p = cli("report", str(proj), "--format", "sarif", "--output", str(work / "r.sarif"))
+        sar_p = cli("report", str(proj), "--format", "sarif", "--output", str(proj / "reports"))
         aud_dir = work / "aud"
         aud_r = cli(
             "audit", "run", str(proj), "--profile", "quick",
