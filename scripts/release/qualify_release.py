@@ -541,6 +541,7 @@ def main(argv: list[str] | None = None) -> int:
     ):
         out_p.parent.mkdir(parents=True, exist_ok=True)
         out_p.write_text(text, encoding="utf-8")
+    print(_render_md(payload))
     print(f"Release qualification verdict: {verdict} ({counts})")
     return 0 if counts["FAIL"] == 0 else 1
 
