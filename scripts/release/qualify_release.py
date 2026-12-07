@@ -238,7 +238,7 @@ def _check_archive_integrity(wheel_path: Path, sdist_path: Path) -> GateResult:
               n.startswith(f"{CAT_PREFIX}rules/")
               or (n.startswith(f"{CAT_PREFIX}languages/") and "/rules/" in n)
            )
-           and n.endswith(".yaml") 
+           and n.endswith(".yaml")
         ]
         schemas = [
             n for n in names if n.startswith(f"{CAT_PREFIX}schemas/") and n.endswith(".json")
